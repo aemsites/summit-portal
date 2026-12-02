@@ -117,7 +117,7 @@ describe('Adobe employee booth guide', () => {
 
   it('keeps report-request PII unavailable to the staff-login session', async () => {
     const auth = await staffCookie();
-    for (const path of ['/api/report-requests', '/api/report-requests.csv']) {
+    for (const path of ['/api/report-requests', '/api/report-requests.csv', '/api/report-requests.xlsx']) {
       expect((await worker.fetch(request(path, 'GET', auth), env)).status).toBe(403);
     }
     expect(storage).not.toHaveBeenCalled();

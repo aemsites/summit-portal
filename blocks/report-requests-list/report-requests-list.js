@@ -108,9 +108,10 @@ export default function init(el) {
         <div class="rrl-controls">
           <label><span>Search report requests</span><input type="search" placeholder="Company, website, or source"></label>
           <label><span>Filter by campaign name</span><input class="rrl-campaign" type="search" placeholder="All campaigns"></label>
-          <a class="rrl-export" href="/api/report-requests.csv">Export CSV</a>
+          <a class="rrl-export" href="/api/report-requests.xlsx">Export Excel</a>
         </div>
-        <p class="rrl-privacy">Customer names and emails are visible to admins only and are excluded from your CSV export.</p>
+        <p>Upload the exported Excel (.xlsx) file directly when adding a campaign batch in Digital Insights Hub. No conversion is needed.</p>
+        <p class="rrl-privacy">Customer names and emails are visible to admins only and are excluded from your Excel export.</p>
       </section>
       <aside id="rrl-guidance" class="dashboard-resources" aria-labelledby="rrl-guidance-title" tabindex="-1">
         <h2 id="rrl-guidance-title">Resources &amp; guidance</h2>
@@ -152,7 +153,7 @@ export default function init(el) {
   let loadId = 0;
 
   const updateExport = () => {
-    const url = new URL('/api/report-requests.csv', window.location.origin);
+    const url = new URL('/api/report-requests.xlsx', window.location.origin);
     if (query) url.searchParams.set('q', query);
     if (campaign) url.searchParams.set('campaign', campaign);
     exportLink.href = `${url.pathname}${url.search}`;

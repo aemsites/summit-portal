@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import ExcelJS from 'exceljs';
 import {
   BOOTH_REQUEST_SOURCE,
   handleBoothReportRequest,
@@ -7,6 +8,7 @@ import {
   normaliseWebsite,
   reportRequestsAuthorisation,
   reportRequestsCsv,
+  reportRequestsExcel,
 } from '../src/report-requests.js';
 import { createMockD1, createMockEnv } from './helpers.js';
 
@@ -354,7 +356,7 @@ describe('report requests', () => {
     expect([...env.SESSIONS.store.keys()].some((key) => key.includes('192.0.2.1'))).toBe(false);
   });
 
-  it('allows list and CSV access only to verified Adobe OAuth sessions', async () => {
+  it('allows list and export access only to verified Adobe OAuth sessions', async () => {
     const env = environment();
     const sessions = [
       [null, 401],
@@ -368,10 +370,12 @@ describe('report requests', () => {
       [{ email: 'staff@adobe.com', method: 'oauth' }, 200],
     ];
     for (const [session, status] of sessions) {
-      for (const path of ['/api/report-requests', '/api/report-requests.csv']) {
-        const response = await handleReportRequests(new Request(`https://mysite.com${path}`), env, session);
-        expect(response.status).toBe(status);
-        expect(response.headers.get('Cache-Control')).toBe('private, no-store');
+      for (const path of ['/api/report-requests', '/api/report-requests.csv', '/api/report-requests.xlsx']) {
+        for (const method of ['GET', 'HEAD']) {
+          const response = await handleReportRequests(new Request(`https://mysite.com${path}`, { method }), env, session);
+          expect(response.status).toBe(status);
+          expect(response.headers.get('Cache-Control')).toBe('private, no-store');
+        }
       }
     }
     expect(reportRequestsAuthorisation({ email: 'employee@adobe.com', method: 'oauth' })).toBe(200);
@@ -470,6 +474,95 @@ describe('report requests', () => {
   it('quotes punctuation and line breaks in source without altering existing intake cells', () => {
     const csv = reportRequestsCsv([{ company: 'Example', website: 'example.com', email: 'a@example.com', request_source: 'Event "One",\r\nLondon' }], undefined, true);
     expect(csv).toContain('"Example","example.com","a@example.com","Event ""One"",\r\nLondon","","","",""\r\n');
+  });
+
+  it.each([true, false])('writes Hub-compatible Excel cells with admin=%s', async (admin) => {
+    const row = {
+      company: '=SUM(A1)',
+      website: 'example.com/growth',
+      email: 'buyer@example.com',
+      full_name: '+Customer',
+      request_source: 'Event "One",\nMünchen & 東京',
+      submitted_at: '2026-12-02T10:00:00Z',
+      campaign_name: 'Winter Forum',
+      hub_campaign_id: 'winter-forum',
+      public_campaign_id: PUBLIC_CAMPAIGN_ID,
+      primary_market: 'Europe',
+      job_title: 'Director',
+    };
+    const blob = await reportRequestsExcel([row], 'https://hub.example', admin);
+    // The Hub uploader uses ExcelJS, so read the actual download with the same reader.
+    const workbook = await new ExcelJS.Workbook().xlsx.load(await blob.arrayBuffer());
+    expect(workbook.worksheets.map((sheet) => sheet.name)).toEqual(['Companies']);
+    const sheet = workbook.worksheets[0];
+    const values = sheet.getSheetValues().slice(1).map((cells) => cells.slice(1));
+    const headers = values[0];
+    const record = Object.fromEntries(headers.map((header, index) => [header, values[1][index]]));
+    expect(record).toEqual({
+      'Company Name': row.company,
+      Website: row.website,
+      ...(admin ? { 'Access Emails': row.email } : {}),
+      'Request Source': row.request_source,
+      'Campaign Name': row.campaign_name,
+      'Campaign Link': 'https://hub.example/insights-campaigns/winter-forum',
+      'Submitted At (UTC)': row.submitted_at,
+      ...(admin ? { 'Customer Name': row.full_name } : {}),
+    });
+    sheet.eachRow((cells) => cells.eachCell((cell) => {
+      expect(cell.type).toBe(ExcelJS.ValueType.String);
+      expect(cell.formula).toBeUndefined();
+    }));
+    expect(headers).not.toContain('Representative Email');
+    expect(headers).not.toContain('Primary Country');
+    expect(JSON.stringify(values)).not.toContain(PUBLIC_CAMPAIGN_ID);
+    if (!admin) expect(JSON.stringify(values)).not.toMatch(/buyer@example.com|\+Customer/);
+  });
+
+  it('exports filtered Excel rows newest-first, without identity-search leaks, up to 1000 rows', async () => {
+    const env = environment();
+    env.DIH_REPORT_REQUEST_HUB_ORIGIN = 'https://hub.example';
+    env.REPORT_REQUESTS.campaigns.set(PUBLIC_CAMPAIGN_ID, {
+      public_campaign_id: PUBLIC_CAMPAIGN_ID,
+      hub_campaign_id: 'winter',
+      campaign_name: 'Winter Forum',
+    });
+    for (let index = 0; index < 1001; index += 1) {
+      const id = String(index).padStart(4, '0');
+      env.REPORT_REQUESTS.requests.set(id, {
+        request_id: id,
+        company: `Company ${id}`,
+        website: 'example.com',
+        full_name: 'Synthetic Customer',
+        email: 'buyer@example.com',
+        search_text: `company ${id} buyer@example.com`,
+        submitted_at: '2026-12-02T10:00:00Z',
+        public_campaign_id: index === 0 ? null : PUBLIC_CAMPAIGN_ID,
+      });
+    }
+    const session = { email: 'seller@adobe.com', method: 'oauth' };
+    const download = (query = '', method = 'GET') => handleReportRequests(new Request(`https://mysite.com/api/report-requests.xlsx${query}`, { method }), env, session);
+    const read = async (response) => (
+      await new ExcelJS.Workbook().xlsx.load(await response.arrayBuffer())
+    ).worksheets[0];
+    const response = await download();
+    expect(response.headers.get('Content-Type')).toBe('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    expect(response.headers.get('Content-Disposition')).toBe('attachment; filename="report-requests.xlsx"');
+    expect(response.headers.get('Cache-Control')).toBe('private, no-store');
+    expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    const sheet = await read(response);
+    expect(sheet.rowCount).toBe(1001);
+    expect(sheet.getCell('A2').value).toBe('Company 1000');
+    expect(sheet.getCell('A1001').value).toBe('Company 0001');
+    const filtered = await read(await download('?q=Company+000&campaign=Winter'));
+    expect(filtered.rowCount).toBe(10);
+    expect(filtered.getCell('A2').value).toBe('Company 0009');
+    expect(filtered.getCell('A10').value).toBe('Company 0001');
+    const empty = await read(await download('?q=buyer@example.com'));
+    expect(empty.rowCount).toBe(1);
+    expect(empty.getCell('A1').value).toBe('Company Name');
+    const head = await download('', 'HEAD');
+    expect(head.headers.get('Content-Type')).toBe(response.headers.get('Content-Type'));
+    expect(await head.text()).toBe('');
   });
 });
 

@@ -9,7 +9,11 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
+    "exceljs": "^4.4.0",
     "vitest": "^3.0.0",
     "wrangler": "^4.69.0"
+  },
+  "dependencies": {
+    "write-excel-file": "^4.1.1"
   }
 }

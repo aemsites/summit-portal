@@ -37,8 +37,8 @@
           && (!campaign || request.campaign_name?.toLowerCase().includes(campaign)));
         return Promise.resolve(Response.json({ isAdmin, requests: matches, nextCursor: null }));
       }
-      if (url.pathname === '/api/report-requests.csv') {
-        return Promise.reject(new Error('CSV downloads are disabled in this synthetic preview.'));
+      if (url.pathname === '/api/report-requests.xlsx') {
+        return Promise.reject(new Error('Excel downloads are disabled in this synthetic preview.'));
       }
       return originalFetch(input, options);
     };

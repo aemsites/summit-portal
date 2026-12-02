@@ -1,3 +1,5 @@
+// eslint-disable-next-line import/extensions -- The package exposes an extensionless subpath.
+import writeExcelFile from 'write-excel-file/universal';
 import { isVerifiedMethod } from './session.js';
 import { EMAIL_RE } from './magiclink.js';
 import { normalizePublicCampaignId } from './report-request-campaigns.js';
@@ -36,6 +38,12 @@ const CSV_HEADERS = {
   'Content-Type': 'text/csv; charset=utf-8',
   'Content-Disposition': 'attachment; filename="report-requests.csv"',
   'X-Content-Type-Options': 'nosniff',
+};
+
+const EXCEL_HEADERS = {
+  ...CSV_HEADERS,
+  'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'Content-Disposition': 'attachment; filename="report-requests.xlsx"',
 };
 
 const normaliseText = (value) => (typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : '');
@@ -292,7 +300,7 @@ export function campaignLink(row, origin) {
     ? `${origin}/insights-campaigns/${encodeURIComponent(row.hub_campaign_id)}` : '';
 }
 
-export function reportRequestsCsv(rows, hubOrigin, admin = false) {
+function reportRequestsData(rows, hubOrigin, admin) {
   const origin = httpsOrigin(hubOrigin);
   const header = [
     'Company Name',
@@ -313,8 +321,25 @@ export function reportRequestsCsv(rows, hubOrigin, admin = false) {
     campaignLink(row, origin),
     row.submitted_at,
     ...(admin ? [row.full_name] : []),
-  ].map(csvCell).join(','));
-  return `${[header.map(csvCell).join(','), ...lines].join('\r\n')}\r\n`;
+  ]);
+  return [header, ...lines];
+}
+
+export function reportRequestsCsv(rows, hubOrigin, admin = false) {
+  return `${reportRequestsData(rows, hubOrigin, admin).map((row) => row.map(csvCell).join(',')).join('\r\n')}\r\n`;
+}
+
+export function reportRequestsExcel(rows, hubOrigin, admin = false) {
+  const data = reportRequestsData(rows, hubOrigin, admin).map((row, index) => row.map((value) => ({
+    // Explicit strings preserve customer text without turning it into formulas.
+    type: String,
+    value: value == null ? '' : String(value),
+    ...(index === 0 ? { fontWeight: 'bold' } : {}),
+  })));
+  return writeExcelFile(data, {
+    sheet: 'Companies',
+    columns: data[0].map(() => ({ width: 32 })),
+  }).toBlob();
 }
 
 async function parsePublicRequest(request) {
@@ -535,11 +560,15 @@ async function handleList(url, env, admin) {
   });
 }
 
-async function handleCsv(url, env, admin) {
+async function handleExport(url, env, admin) {
   const search = normaliseSearch(url.searchParams.get('q'));
   const campaign = normaliseSearch(url.searchParams.get('campaign'));
   const query = requestRowsQuery(search, campaign, null, EXPORT_LIMIT, admin);
   const { results = [] } = await env.REPORT_REQUESTS.prepare(query.sql).bind(...query.params).all();
+  if (url.pathname.endsWith('.xlsx')) {
+    const workbook = await reportRequestsExcel(results, env.DIH_REPORT_REQUEST_HUB_ORIGIN, admin);
+    return new Response(workbook, { headers: EXCEL_HEADERS });
+  }
   const csv = reportRequestsCsv(results, env.DIH_REPORT_REQUEST_HUB_ORIGIN, admin);
   return new Response(csv, { headers: CSV_HEADERS });
 }
@@ -581,8 +610,13 @@ export async function handleReportRequests(request, env, session) {
   if (databaseUnavailable(env)) {
     return privateResponse({ error: 'Report requests are unavailable.' }, 503);
   }
-  if (request.method === 'HEAD') return new Response(null, { status: 200, headers: NO_STORE_HEADERS });
+  if (request.method === 'HEAD') {
+    return new Response(null, {
+      status: 200,
+      headers: url.pathname.endsWith('.xlsx') ? EXCEL_HEADERS : NO_STORE_HEADERS,
+    });
+  }
   const admin = isDataAdmin(session);
-  return url.pathname === '/api/report-requests.csv'
-    ? handleCsv(url, env, admin) : handleList(url, env, admin);
+  return ['/api/report-requests.csv', '/api/report-requests.xlsx'].includes(url.pathname)
+    ? handleExport(url, env, admin) : handleList(url, env, admin);
 }
