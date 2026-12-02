@@ -248,7 +248,7 @@ describe('request-scoped booth authorization boundary', () => {
     '/data/insights-list.json', '/data/account-list.json', '/data/company-list.json',
     '/closed-user-groups.json', '/closed-user-groups-mapping.json',
     `${other}media_${'a'.repeat(40)}.png`,
-    '/api/report-requests', '/api/report-requests.csv', '/api/booth-activity',
+    '/api/report-requests', '/api/report-requests.csv', '/api/report-requests.xlsx', '/api/booth-activity',
     '/api/booth-activity.csv', '/accounts%2fo%2fother/data.json',
   ])('denies every private representation, index or privileged API: %s', async (path) => {
     await start();

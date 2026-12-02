@@ -34,7 +34,7 @@ describe('report-requests-list', () => {
     await setViewport({ width: 800, height: 600 });
   });
 
-  it('renders list records and keeps CSV export aligned with search', async () => {
+  it('renders list records and keeps Excel export aligned with search', async () => {
     fetchStub = sinon.stub(window, 'fetch').resolves(new Response(JSON.stringify({
       isAdmin: true,
       requests: [{
@@ -66,11 +66,13 @@ describe('report-requests-list', () => {
     search.value = 'northstar';
     search.dispatchEvent(new Event('input'));
     await new Promise((resolve) => { window.setTimeout(resolve, 300); });
-    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal('/api/report-requests.csv?q=northstar');
+    expect(block.querySelector('.rrl-export').textContent).to.equal('Export Excel');
+    expect(block.textContent).to.include('No conversion is needed.');
+    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal('/api/report-requests.xlsx?q=northstar');
     expect(fetchStub.lastCall.args[0]).to.equal('/api/report-requests?q=northstar');
   });
 
-  it('renders non-admin requests without contact elements and explains the private CSV', async () => {
+  it('renders non-admin requests without contact elements and explains the private export', async () => {
     fetchStub = sinon.stub(window, 'fetch').resolves(Response.json({
       isAdmin: false,
       requests: [{ company: 'Example', website: 'example.com', submitted_at: '2026-11-20T09:30:00Z' }],
@@ -82,7 +84,7 @@ describe('report-requests-list', () => {
     expect(block.querySelector('.rrl-contact h3, .rrl-contact p')).to.equal(null);
     expect(block.querySelector('.rrl-contact time')).to.exist;
     expect(block.querySelector('.rrl-privacy').hidden).to.equal(false);
-    expect(block.querySelector('.rrl-privacy').textContent).to.include('excluded from your CSV export');
+    expect(block.querySelector('.rrl-privacy').textContent).to.include('excluded from your Excel export');
     expect(block.querySelector('input').placeholder).to.equal('Company, website, or source');
     expect(block.querySelector('.rrl-export')).to.exist;
   });
@@ -104,7 +106,7 @@ describe('report-requests-list', () => {
     await new Promise((resolve) => { window.setTimeout(resolve, 350); });
     const filters = '?q=Example&campaign=Summit+%26+Forum';
     expect(fetchStub.lastCall.args[0]).to.equal(`/api/report-requests${filters}`);
-    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal(`/api/report-requests.csv${filters}`);
+    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal(`/api/report-requests.xlsx${filters}`);
     block.querySelector('.rrl-more').click();
     await settle();
     expect(fetchStub.lastCall.args[0]).to.equal(`/api/report-requests${filters}&cursor=next-page`);
@@ -112,7 +114,7 @@ describe('report-requests-list', () => {
     campaign.dispatchEvent(new Event('input'));
     await new Promise((resolve) => { window.setTimeout(resolve, 350); });
     expect(fetchStub.lastCall.args[0]).to.equal('/api/report-requests?q=Example');
-    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal('/api/report-requests.csv?q=Example');
+    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal('/api/report-requests.xlsx?q=Example');
     expect(block.querySelectorAll('.rrl-row')).to.have.length(1);
   });
 
@@ -201,13 +203,13 @@ describe('report-requests-list', () => {
     search.dispatchEvent(new Event('input'));
     await new Promise((resolve) => { window.setTimeout(resolve, 300); });
     expect(fetchStub.lastCall.args[0]).to.equal('/api/report-requests?q=Partner+%26+event');
-    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal('/api/report-requests.csv?q=Partner+%26+event');
+    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal('/api/report-requests.xlsx?q=Partner+%26+event');
     expect(block.querySelectorAll('.rrl-row')).to.have.length(1);
     search.value = '';
     search.dispatchEvent(new Event('input'));
     await new Promise((resolve) => { window.setTimeout(resolve, 300); });
     expect(fetchStub.lastCall.args[0]).to.equal('/api/report-requests');
-    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal('/api/report-requests.csv');
+    expect(block.querySelector('.rrl-export').getAttribute('href')).to.equal('/api/report-requests.xlsx');
   });
 
   it('keeps historical requests readable without inventing their source', async () => {

@@ -2,6 +2,29 @@
 
 ## Overview
 
+**Direct Excel company-list export (December 2; deployment pending):**
+Report requests now offer **Export Excel** at `/api/report-requests.xlsx`.
+The real `.xlsx` workbook has a first sheet named `Companies`, ready to upload
+directly when adding a campaign batch in Digital Insights Hub, without manual
+conversion. The columns, newest-first order, 1,000-request limit, text/campaign
+filters and admin-only contact fields are unchanged. All workbook cells are
+explicit text, so customer values are not interpreted as formulas. The Worker
+uses `write-excel-file/universal`; ExcelJS is a test-only dependency matching
+the Hub uploader's reader. The old CSV endpoint remains for existing callers;
+Booth activity exports are unchanged. Deploy the Worker before publishing the
+updated frontend. No production deployment is included.
+
+Verification: 81 focused Worker tests, 22 private-route boundary checks and
+21 browser tests pass, including actual ExcelJS workbook reads, both privacy
+roles, literal formula-like text, filtered ordering, empty results and the
+1,000-row cap. Playwright checked the synthetic `/content/index` on isolated
+port 3017 on desktop and at 390px, including combined filters and the updated
+download guidance. Port 3000 remains owned by another service. Changed
+JavaScript passes lint; repository-wide lint retains 1,643 pre-existing JS
+findings and 51 CSS errors. The broader booth-history run has one unrelated
+existing guide-login redirect expectation failure. There is no top-level
+`build` script; the Worker dry-run bundle succeeds without deploying.
+
 **Campaign-name filter for report requests (November 26; deployment pending):**
 `/adobe/report-requests` has a separate **Filter by campaign name** search field.
 It matches part of a trusted DIH campaign name, ignoring case, and combines with
@@ -1649,11 +1672,11 @@ This no-build-step site has no top-level `build` script; the actual Worker
 production bundle builds successfully without deployment.
 
 ### report-requests-list
-Adobe internal, responsive Sales list for `/adobe/report-requests`. It loads newest-first rows from `GET /api/report-requests`, supports a debounced text search (including request source) and cursor pagination, and keeps the CSV download query synchronized with the active search. Each record displays **Request source**; historical requests show a dash instead of invented attribution. Legacy role/market details remain visible only when present. On mobile, rows use labelled records rather than a horizontally overflowing table. The page and interactive shell both link back to `/adobe/dashboard`. Because this authenticated route previously remained as raw authored markup when normal Author Kit discovery missed the block, `scripts.js` explicitly ensures the required block loads after standard page decoration. Its DA source includes a static loading fallback with dashboard navigation, so a module-loading failure cannot leave a blank page or sign-in loop. The list intentionally has no event filter, workflow status, owner, assignment, editing, or internal request-ID surface.
+Adobe internal, responsive Sales list for `/adobe/report-requests`. It loads newest-first rows from `GET /api/report-requests`, supports a debounced text search (including request source) and cursor pagination, and keeps the Excel download query synchronized with the active search. Each record displays **Request source**; historical requests show a dash instead of invented attribution. Legacy role/market details remain visible only when present. On mobile, rows use labelled records rather than a horizontally overflowing table. The page and interactive shell both link back to `/adobe/dashboard`. Because this authenticated route previously remained as raw authored markup when normal Author Kit discovery missed the block, `scripts.js` explicitly ensures the required block loads after standard page decoration. Its DA source includes a static loading fallback with dashboard navigation, so a module-loading failure cannot leave a blank page or sign-in loop. The list intentionally has no event filter, workflow status, owner, assignment, editing, or internal request-ID surface.
 
 **Internal dashboard consistency:** the list imports the existing `styles/dashboard.css` and reuses its heading, actions and resource-card classes, Montserrat typography, semantic light/dark surfaces and purple action colors. Search and request records follow the dashboard's bordered controls and compact list styling; the 1360px shell has a guidance sidebar at 1000px and stacks on mobile without hiding actions. **Request one report** goes to `https://digital-insights.corp.adobe.com/request-report`; **Request in bulk** goes to `https://digital-insights.corp.adobe.com/insights-campaigns`. The guidance distinguishes staff generation from the public customer intake form and explains the existing delivery path: once available, find the report in the dashboard, choose **Share**, select a format if prompted, then **Send link** to the customer's email or **Copy link** to share manually. Links work for one month without customer sign-in. This list does not generate or send reports. `test/fixtures/report-requests-dashboard.html` provides a synthetic-only visual preview with no live lead requests.
 
-**Report request CSV and campaign attribution:** `/api/report-requests.csv`
+**Report request Excel and campaign attribution:** `/api/report-requests.xlsx`
 exports `Company Name`, `Website`, `Request Source`, `Campaign Name`,
 `Campaign Link`, and `Submitted At (UTC)`. Admin exports also include
 `Access Emails` (the customer's business email) after `Website` and `Customer Name`
@@ -1662,12 +1685,14 @@ New requests use `Public request form` as their source; historical source values
 are preserved. The staff list shows the DIH campaign name as a link when the Hub
 registers a matching request through the signed private Worker endpoint, or as
 plain text if the link is unavailable. Requests with no mapping omit the campaign
-detail and export blank campaign cells. Neither the list nor the CSV exposes the
+detail and export blank campaign cells. Neither the list nor the export exposes the
 public campaign ID. The list continues to show submission date and any legacy
 role and market values; the export does not treat the free-text market as a country
 override. Exports retain newest-first ordering and the 1,000-row limit.
-Open the CSV in Excel and save it as `.xlsx` before creating a campaign batch:
-the Hub does not accept CSV uploads directly. The schema was checked against
+The exported workbook's first sheet is `Companies`. Upload the `.xlsx` directly
+when creating a campaign batch; no conversion is needed. The legacy
+`/api/report-requests.csv` endpoint retains the same columns for existing callers.
+The schema was checked against
 [`company-template.ts`](https://github.com/Adobe-AEM-Foundation/digital-insights-hub/blob/c201e8e53ac34212fc7ac1364f6a897b43fc04a2/frontend/src/lib/campaigns-v3/company-template.ts).
 
 ### header

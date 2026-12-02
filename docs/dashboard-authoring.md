@@ -99,7 +99,12 @@ existing download panel. The server enforces the same
 restriction on both Booth JSON and CSV. The admin list is maintained in the
 Worker's `src/report-requests.js`, not authored content.
 Report requests remain visible to authorized Adobe users, but customer names
-and emails appear in the list and CSV only for data admins. Ordinary-user
+and emails appear in the list and export only for data admins. **Export Excel**
+downloads an `.xlsx` company list that can be uploaded directly when adding a
+campaign batch in Digital Insights Hub, without conversion. It preserves the
+current company/source search and campaign-name filter, with newest-first rows
+up to the existing 1,000-request limit. Booth activity exports remain CSV.
+Ordinary-user
 search matches company, website and source only.
 Retain the 90-day retention and downloaded
 email policy, action-versus-person interpretation, Email/Visit correlation,

@@ -357,7 +357,7 @@ const handleRequest = async (request, env, ctx) => {
   if (url.pathname === STAGE_TEST_PATH) {
     return handleReportRequests(request, env, null);
   }
-  if (url.pathname === '/api/report-requests' || url.pathname === '/api/report-requests.csv') {
+  if (['/api/report-requests', '/api/report-requests.csv', '/api/report-requests.xlsx'].includes(url.pathname)) {
     const session = await getSession(request, env);
     return handleReportRequests(request, env, session);
   }
