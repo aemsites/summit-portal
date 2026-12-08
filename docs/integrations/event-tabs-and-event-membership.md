@@ -53,7 +53,7 @@ from the label. Renaming a campaign changes `Label`, not its ID or column.
 Historical legacy IDs such as `cannes`, `london` and `mumbai` must also stay stable.
 
 Campaigns with the same name remain separate. The picker adds a visible
-`Legacy: <Id>` or `BEI: <CampaignId>` qualifier when needed. Full long names wrap
+`Legacy: <Id>` or `Brand Experiences Intelligence: <CampaignId>` qualifier when needed. Full long names wrap
 instead of being truncated.
 
 Registry order controls search-result order. Built-in `insights`, `portal` and

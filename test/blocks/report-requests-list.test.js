@@ -150,7 +150,7 @@ describe('report-requests-list', () => {
     init(block);
     await settle();
     const campaign = (row) => [...row.querySelectorAll('dl > div')]
-      .find((detail) => detail.querySelector('dt').textContent === 'BEI campaign');
+      .find((detail) => detail.querySelector('dt').textContent === 'Brand Experiences Intelligence campaign');
     const [mapped, nameOnly, invalidUrl, direct] = block.querySelectorAll('.rrl-row');
     const link = campaign(mapped).querySelector('a');
     expect(link.getAttribute('href')).to.equal(campaignUrl);

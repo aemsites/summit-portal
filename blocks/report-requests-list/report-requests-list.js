@@ -49,7 +49,7 @@ function requestRow(request, admin) {
     detailsRow('Request source', request.request_source),
   );
   if (request.campaign_name) {
-    details.append(detailsRow('BEI campaign', request.campaign_name, request.campaign_link));
+    details.append(detailsRow('Brand Experiences Intelligence campaign', request.campaign_name, request.campaign_link));
   }
   if (request.job_title) details.append(detailsRow('Role', request.job_title));
   if (request.primary_market) details.append(detailsRow('Market', request.primary_market));
