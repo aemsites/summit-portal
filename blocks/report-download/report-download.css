@@ -65,8 +65,14 @@
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
   transition: background 0.15s ease;
+}
+
+.report-download .rd-cta-btn svg {
+  flex-shrink: 0;
 }
 
 .report-download .rd-cta-btn:hover {

@@ -441,7 +441,7 @@ describe('DIH service share links', () => {
       const response = await worker.fetch(request(), env);
       expect(response.status).toBe(503);
       expect(response.headers.get('Cache-Control')).toBe('private, no-store');
-      expect(await response.json()).toEqual({ error: 'DIH share link service is not configured' });
+      expect(await response.json()).toEqual({ error: 'BEI share link service is not configured' });
       expect(fetchMock).not.toHaveBeenCalled();
     },
   );

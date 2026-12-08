@@ -57,7 +57,7 @@ describe('dashboard-tools', () => {
     await ready;
     await submit();
     expect(fetchStub.callCount).to.equal(1);
-    expect(block.querySelector('.dt-access').textContent).to.include('Digital Insights team');
+    expect(block.querySelector('.dt-access').textContent).to.include('Brand Experiences Intelligence team');
     expect(block.querySelector('.dt-download').disabled).to.equal(true);
   });
 
@@ -175,7 +175,7 @@ describe('dashboard-tools', () => {
     fetchStub.resolves(new Response('{}', { status: 403 }));
     await submit();
     expect(block.querySelector('.dt-export-status').textContent).to.include('admins signed in with Adobe ID');
-    expect(block.querySelector('.dt-access').textContent).to.include('Digital Insights team');
+    expect(block.querySelector('.dt-access').textContent).to.include('Brand Experiences Intelligence team');
     expect(block.querySelector('.dt-download').disabled).to.equal(true);
     expect(block.querySelector('select').disabled).to.equal(true);
     await submit();

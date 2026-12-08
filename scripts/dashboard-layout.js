@@ -186,12 +186,12 @@ export async function composeDashboard(main, pathname = window.location.pathname
   [...playbooks, ...coverage].forEach((block) => block.remove());
   const booth = [...main.querySelectorAll('.booth-guide-banner')];
   const tools = [...main.querySelectorAll('.dashboard-tools')];
-  const title = main.querySelector('h1') || node('h1', '', 'Digital Opportunity Reports');
+  const title = main.querySelector('h1') || node('h1', '', 'Adobe Brand Experiences Intelligence Reports');
   const intro = title.closest('.default-content');
   const demoIntro = [...main.querySelectorAll('a[href]')]
     .find((link) => sameDestination(link, '/customers/0-9/000-demo/'))?.closest('.default-content');
   if (/^select a customer$/i.test(title.textContent.trim())) {
-    title.textContent = 'Digital Opportunity Reports';
+    title.textContent = 'Adobe Brand Experiences Intelligence Reports';
   }
 
   const shell = node('section', 'dashboard-shell');
@@ -199,7 +199,7 @@ export async function composeDashboard(main, pathname = window.location.pathname
   const copy = node('div');
   copy.append(title, node('p', 'dashboard-intro', 'Find a company, open a report, or share a magic link.'));
   const requestMore = node('div', 'dashboard-request-more');
-  const dih = moveLink(main, DIH_URL, 'Request in Digital Insights Hub');
+  const dih = moveLink(main, DIH_URL, 'Request in Brand Experiences Intelligence');
   requestMore.append(node('span', '', 'Need more reports?'), dih);
   header.append(copy, requestMore);
   const jump = node('a', 'dashboard-jump', 'Resources & guidance');
@@ -226,13 +226,13 @@ export async function composeDashboard(main, pathname = window.location.pathname
     {
       id: 'dashboard-help',
       title: 'Questions & help',
-      copy: 'Ask about the platform, Digital Insights or Digital Opportunity reports in our Adobe Slack channel.',
+      copy: 'Ask about the platform or Adobe Brand Experiences Intelligence Reports in our Adobe Slack channel.',
       links: [[SLACK_URL, 'Ask in #digital-insights']],
     },
     {
       id: 'dashboard-requests',
       title: 'Customer report requests',
-      copy: 'Customers can request without signing in. Generate their report in Digital Insights, then send a magic link here.',
+      copy: 'Customers can request without signing in. Generate their report in Brand Experiences Intelligence, then send a magic link here.',
       links: [['/adobe/report-requests', 'Review customer requests'], ['/request-report', 'Open public request form']],
       sources: requests,
       detailsLabel: 'How customer requests work',
@@ -242,7 +242,7 @@ export async function composeDashboard(main, pathname = window.location.pathname
       title: 'Present with confidence',
       copy: "Read, present and explain a customer's report and portal page.",
       links: [
-        [`${DIH_URL}reports/how-to-use`, 'Digital Insights Hub Guides'],
+        [`${DIH_URL}reports/how-to-use`, 'Brand Experiences Intelligence Guides'],
         ['/customers/0-9/000-demo/', 'Open demo report'],
       ],
       sources: readingSources,

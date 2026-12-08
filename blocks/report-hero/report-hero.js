@@ -1,3 +1,6 @@
+/** Generic report labels that the generated date replaces; stored reports keep the old name. */
+const REPORT_LABELS = ['Digital Opportunity Report', 'Adobe Brand Experiences Intelligence Report'];
+
 /** The Worker supplies this only for report documents with a real Last-Modified date. */
 function reportGeneratedDate() {
   const value = Date.parse(document.querySelector('meta[name="report-last-updated"]')?.content || '');
@@ -132,7 +135,7 @@ export function buildInsightHero(block, rows) {
           const generated = reportGeneratedDate();
           // The date replaces the generic report label under the website button.
           const scope = generated
-            ? scopeParas.filter((p) => p.textContent.trim() !== 'Digital Opportunity Report')
+            ? scopeParas.filter((p) => !REPORT_LABELS.includes(p.textContent.trim()))
             : scopeParas;
           if (generated) {
             const dateLine = document.createElement('p');
