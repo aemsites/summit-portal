@@ -4,13 +4,13 @@ import { buildInsightHero } from '../../blocks/report-hero/report-hero.js';
 const validImage = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"><rect width="160" height="90" fill="red"/></svg>')}`;
 const brokenImage = 'data:image/png;base64,invalid';
 
-function createHero() {
+function createHero(label = 'Digital Opportunity Report') {
   const block = document.createElement('div');
   block.className = 'report-hero insight';
   block.innerHTML = `<div>
     <div>
       <h1>Example company</h1>
-      <p>Digital Opportunity Report</p>
+      <p>${label}</p>
       <p><picture><img alt="" src="${validImage}"></picture>
         <a href="https://example.com">example.com</a></p>
     </div>
@@ -150,15 +150,17 @@ describe('report-hero generated date', () => {
   beforeEach(() => { document.body.innerHTML = ''; });
   afterEach(() => meta?.remove());
 
-  it('replaces the report label under the website with the report date', () => {
-    meta = document.createElement('meta');
-    meta.name = 'report-last-updated';
-    meta.content = '2026-12-21T09:00:00.000Z';
-    document.head.append(meta);
-    const block = createHero();
-    decorate(block);
-    const scope = [...block.querySelectorAll('.rh-insight-meta .rh-insight-scope')].map((p) => p.textContent);
-    expect(scope).to.deep.equal(['Report generated: December 21, 2026']);
+  ['Digital Opportunity Report', 'Adobe Brand Experiences Intelligence Report'].forEach((label) => {
+    it(`replaces the "${label}" label under the website with the report date`, () => {
+      meta = document.createElement('meta');
+      meta.name = 'report-last-updated';
+      meta.content = '2026-12-21T09:00:00.000Z';
+      document.head.append(meta);
+      const block = createHero(label);
+      decorate(block);
+      const scope = [...block.querySelectorAll('.rh-insight-meta .rh-insight-scope')].map((p) => p.textContent);
+      expect(scope).to.deep.equal(['Report generated: December 21, 2026']);
+    });
   });
 
   it('keeps the report label when the page has no trustworthy date', () => {

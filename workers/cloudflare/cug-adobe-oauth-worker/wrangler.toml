@@ -41,6 +41,9 @@ OAUTH_CLIENT_ID = "aem-sites-cug"
 ENVIRONMENT = "stage"
 # Bump to revoke all generic event staff-login sessions at once (kill switch).
 EVENT_CRED_EPOCH = "1"
+# Show old reports with the Brand Experiences Intelligence names (src/bei-rename.js).
+# Stored pages and PDFs are never changed; set to "false" to switch it off.
+BEI_RENAME_LEGACY_NAMES = "true"
 
 # Secrets (set via: wrangler secret put <NAME>)
 # OAUTH_CLIENT_SECRET = "..."
@@ -86,6 +89,9 @@ ENVIRONMENT = "prod"
 DIH_REPORT_REQUEST_HUB_ORIGIN = "https://digital-insights.corp.adobe.com"
 # Bump to revoke all generic event staff-login sessions at once (kill switch).
 EVENT_CRED_EPOCH = "1"
+# Show old reports with the Brand Experiences Intelligence names (src/bei-rename.js).
+# Stored pages and PDFs are never changed; set to "false" to switch it off.
+BEI_RENAME_LEGACY_NAMES = "true"
 
 # Secrets (set via: wrangler secret put <NAME> --env summit)
 # OAUTH_CLIENT_SECRET = "..."

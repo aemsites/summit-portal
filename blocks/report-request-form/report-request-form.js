@@ -168,7 +168,7 @@ function successView(form) {
     <p>Your report request is with Adobe. There's nothing else you need to do right now.</p>
     <h3>What happens next</h3>
     <ol>
-      <li><strong>We review your website</strong><span>We use the site you shared to prepare your Digital Opportunity Report.</span></li>
+      <li><strong>We review your website</strong><span>We use the site you shared to prepare your Adobe Brand Experiences Intelligence Report.</span></li>
       <li><strong>Adobe Sales follows up</strong><span>We'll share your report and help you decide what to explore next.</span></li>
     </ol>
   `;
@@ -330,7 +330,7 @@ function createDemos() {
   section.innerHTML = `
     <div class="rrf-demos-inner">
       <h2>Explore a report from your industry.</h2>
-      <p>See what a Digital Opportunity Report looks like. These examples use demo brands, not your company's data.</p>
+      <p>See what an Adobe Brand Experiences Intelligence Report looks like. These examples use demo brands, not your company's data.</p>
       <nav class="rrf-demo-links" aria-label="Industry example reports"></nav>
     </div>
   `;
@@ -373,7 +373,7 @@ export default function init(el) {
   header.innerHTML = `
     <div class="rrf-masthead-inner">
       <a class="rrf-adobe" href="https://www.adobe.com/"><img src="/img/booth/adobe-wordmark.svg" alt="Adobe" width="106" height="26"></a>
-      <span>Amplify your brand visibility</span>
+      <span>Amplify your brand experiences</span>
       <a class="rrf-sign-in" href="/login?redirect=%2Frequest-report">Sign in</a>
     </div>
   `;
@@ -384,7 +384,7 @@ export default function init(el) {
       <div class="rrf-hero-inner">
         <div class="rrf-hero-copy">
           <h1>See where your brand can grow.</h1>
-          <p>A personalized Digital Opportunity Report for your website, with clear opportunities to act on.</p>
+          <p>A personalized Adobe Brand Experiences Intelligence Report for your website, with clear opportunities to act on.</p>
           <details class="rrf-coverage">
             <summary>Explore report coverage</summary>
             <ul class="rrf-topics" aria-label="Report coverage">
@@ -400,7 +400,7 @@ export default function init(el) {
     </div>
     <div class="rrf-content">
       <div class="rrf-intro">
-        <h2>Request your Digital Opportunity Report.</h2>
+        <h2>Request your Adobe Brand Experiences Intelligence Report.</h2>
         <p>Tell us a little about you and your website. Adobe Sales will prepare your report and follow up with you.</p>
       </div>
     </div>

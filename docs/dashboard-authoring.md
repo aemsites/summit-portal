@@ -30,13 +30,13 @@ when loading finishes; empty and unavailable states keep their compact layout.
 
 The first resource card, **Questions & help**, links directly to
 [#digital-insights on Adobe Slack](https://adobe.enterprise.slack.com/archives/C0ABMNDLXC5)
-for questions about the platform, Digital Insights and Digital Opportunity reports.
+for questions about the platform and Adobe Brand Experiences Intelligence Reports.
 It stays visible without opening a guidance dialog. On mobile, use the
 **Resources & guidance** jump link to reach it below the reports. This destination
 is included in the dashboard code; no new DA callout or publication is required.
 
 **Present with confidence** links to
-[Digital Insights Hub Guides](https://digital-insights.corp.adobe.com/reports/how-to-use)
+[Brand Experiences Intelligence Guides](https://digital-insights.corp.adobe.com/reports/how-to-use)
 and the demo report. The former Sales Playbook link and **Why a section may be
 missing** card are removed, along with their legacy authored callouts. They do
 not reappear as additional guidance, even if the old blocks remain in DA.
@@ -49,11 +49,11 @@ publish or overwrite the authored page.
 
 | Authored content | Suggested wording |
 |---|---|
-| Main heading | Digital Opportunity Reports |
+| Main heading | Adobe Brand Experiences Intelligence Reports |
 | Introduction | Find a company, open a report, or share a magic link. |
 | Customer-request heading | Customer report requests |
-| Customer-request body | Customers can request without Adobe sign-in. Review their request, generate the report in Digital Insights Hub, then return here to send a magic link. |
-| Presenting guidance | Use Digital Insights Hub Guides to read, present and explain a customer's report and portal page. Explore the demo report before a meeting. |
+| Customer-request body | Customers can request without Adobe sign-in. Review their request, generate the report in Brand Experiences Intelligence, then return here to send a magic link. |
+| Presenting guidance | Use Brand Experiences Intelligence Guides to read, present and explain a customer's report and portal page. Explore the demo report before a meeting. |
 
 Keep the existing three-cell `Report Callout (report-requests)` block: label,
 heading/body, then actions, followed by the heading, demo link and `Customer Picker`
@@ -82,18 +82,18 @@ also has a shortcut in the resource column.
 | Staff request review | `/adobe/report-requests` |
 | No-sign-in customer intake | `/request-report` |
 | Generate more reports | `https://digital-insights.corp.adobe.com/` |
-| Digital Insights Hub Guides | `https://digital-insights.corp.adobe.com/reports/how-to-use` |
+| Brand Experiences Intelligence Guides | `https://digital-insights.corp.adobe.com/reports/how-to-use` |
 | Demo | `/customers/0-9/000-demo/` |
 | Event staff guide | `/adobe/booth-guide` |
 | Booth experience | `/booth` |
 
-The DIH header action is for Adobe staff to generate reports. It is not the
+The Brand Experiences Intelligence header action is for Adobe staff to generate reports. It is not the
 public customer request form. Keep both workflows distinct.
 
 **Booth usage export (CSV)** opens the original controls with all activity
 choices, access feedback and guidance. Only data admins signed in with Adobe ID
 can download; other users see disabled controls and **Please request this data
-from someone on the Digital Insights team.** The dashboard entry itself is
+from someone on the Brand Experiences Intelligence team.** The dashboard entry itself is
 greyed out, with that guidance immediately beneath it; admins can open the
 existing download panel. The server enforces the same
 restriction on both Booth JSON and CSV. The admin list is maintained in the
@@ -101,7 +101,7 @@ Worker's `src/report-requests.js`, not authored content.
 Report requests remain visible to authorized Adobe users, but customer names
 and emails appear in the list and export only for data admins. **Export Excel**
 downloads an `.xlsx` company list that can be uploaded directly when adding a
-campaign batch in Digital Insights Hub, without conversion. It preserves the
+campaign batch in Brand Experiences Intelligence, without conversion. It preserves the
 current company/source search and campaign-name filter, with newest-first rows
 up to the existing 1,000-request limit. Booth activity exports remain CSV.
 Ordinary-user
@@ -114,7 +114,7 @@ from the form. Booth and portal access remain separate; shared event devices
 need a dedicated browser profile without a portal sign-in.
 
 For event-specific tracking, open the booth experience link from the event
-campaign’s **Event links** in Digital Insights Hub. The generic `/booth` link
+campaign’s **Event links** in Brand Experiences Intelligence. The generic `/booth` link
 still works, but leaves the campaign blank. The admin CSV includes the public
 campaign ID and, when the campaign mapping is available, the campaign name and
 Hub link. Scroll rows show the report’s 25%, 50%, 75%, and 100% milestones.

@@ -57,7 +57,7 @@ function describe(kind, authoredText) {
     return { title: 'Your portal', desc: 'Your personalized Adobe portal' };
   }
   if (kind === 'report') {
-    return { title: 'Digital opportunity report', desc: 'Your full performance & SEO analysis' };
+    return { title: 'Adobe Brand Experiences Intelligence Report', desc: 'Your full performance & SEO analysis' };
   }
   return { title: authoredText || 'Open', desc: '' };
 }

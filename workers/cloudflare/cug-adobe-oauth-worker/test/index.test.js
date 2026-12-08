@@ -889,4 +889,27 @@ describe('index (request routing)', () => {
       expect(resp.status).toBe(401);
     });
   });
+
+  describe('BEI display-time renaming', () => {
+    it('renames proxied JSON and names stored report PDFs only when switched on', async () => {
+      const sheet = JSON.stringify({ data: [{ Title: 'Digital Opportunity Report', Path: '/a/' }] });
+      const pdfPath = '/example-report/luma/luma-digital-opportunity-v2-report.pdf';
+      const origin = (body, type) => vi.fn().mockImplementation(() => Promise.resolve(
+        new Response(body, { headers: { 'Content-Type': type } }),
+      ));
+      const on = createMockEnv({ BEI_RENAME_LEGACY_NAMES: 'true' });
+
+      vi.stubGlobal('fetch', origin(sheet, 'application/json'));
+      const renamed = await worker.fetch(new Request('https://mysite.com/data/reports.json'), on);
+      expect(await renamed.json()).toEqual({ data: [{ Title: 'Adobe Brand Experiences Intelligence Report', Path: '/a/' }] });
+      const kept = await worker.fetch(new Request('https://mysite.com/data/reports.json'), env);
+      expect(await kept.text()).toBe(sheet);
+
+      vi.stubGlobal('fetch', origin('%PDF', 'application/pdf'));
+      const pdf = await worker.fetch(new Request(`https://mysite.com${pdfPath}`), on);
+      expect(pdf.headers.get('Content-Disposition')).toBe('inline; filename="luma-brand-experiences-intelligence-report.pdf"');
+      const plain = await worker.fetch(new Request(`https://mysite.com${pdfPath}`), env);
+      expect(plain.headers.has('Content-Disposition')).toBe(false);
+    });
+  });
 });

@@ -21,7 +21,7 @@ const VERDICT_LABEL = {
 };
 
 /* Field mode (CrUX real-user data): the page is classified Fast / Average / Slow
-   from real-user Core Web Vitals — matching the Digital Opportunity Report — and
+   from real-user Core Web Vitals — matching the Adobe Brand Experiences Intelligence Report — and
    the Lighthouse lab score is demoted to a supporting diagnostic. The verdict is
    derived from the three field metrics on Google's own thresholds: Slow if any
    metric falls in the slow range, Average if any needs improvement, Fast only
@@ -198,7 +198,7 @@ function buildVerifyIcon() {
 }
 
 /* Field-mode explainer — prose, no bullet grids. Consistent with the data
-   actually shown (CrUX real-user p75) and with the Digital Opportunity Report:
+   actually shown (CrUX real-user p75) and with the Adobe Brand Experiences Intelligence Report:
    real users decide Fast/Average/Slow; the Lighthouse lab score only supports
    it by pointing at what to fix. */
 function buildHowToField() {

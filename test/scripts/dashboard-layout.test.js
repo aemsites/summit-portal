@@ -138,7 +138,7 @@ describe('dashboard layout', () => {
     await ready;
     await new Promise((resolve) => { setTimeout(resolve, 0); });
     expect(action.disabled).to.equal(true);
-    expect(guidance.textContent).to.include('Digital Insights team');
+    expect(guidance.textContent).to.include('Brand Experiences Intelligence team');
     expect(guidance.hidden).to.equal(false);
     action.click();
     expect(tools.closest('dialog').open).to.equal(false);
@@ -162,7 +162,7 @@ describe('dashboard layout', () => {
       'without Adobe sign-in', 'portal access',
     ].forEach((text) => expect(main.textContent).to.include(text));
     expect(main.querySelectorAll('h1')).to.have.lengthOf(1);
-    expect(main.querySelector('h1').textContent).to.equal('Digital Opportunity Reports');
+    expect(main.querySelector('h1').textContent).to.equal('Adobe Brand Experiences Intelligence Reports');
     expect(main.querySelectorAll('.dashboard-resource-card')).to.have.lengthOf(4);
     expect(main.querySelector('.dashboard-jump').getAttribute('href')).to.equal('#dashboard-resources');
   });
@@ -172,7 +172,7 @@ describe('dashboard layout', () => {
     await composeDashboard(main, '/adobe/dashboard');
     const link = main.querySelector('.dashboard-resource-actions a[href="https://digital-insights.corp.adobe.com/reports/how-to-use"]');
     expect(link !== null).to.equal(true);
-    expect(link.textContent).to.equal('Digital Insights Hub Guides');
+    expect(link.textContent).to.equal('Brand Experiences Intelligence Guides');
     expect(link.target).to.equal('_blank');
     expect(link.rel.split(/\s+/)).to.include('noopener');
     expect(link.closest('dialog') === null).to.equal(true);
@@ -200,7 +200,7 @@ describe('dashboard layout', () => {
     const card = link.closest('.dashboard-resource-card');
     expect(resources.querySelector('.dashboard-resource-card') === card).to.equal(true);
     expect(card.querySelector('h3').textContent).to.equal('Questions & help');
-    ['platform', 'Digital Insights', 'Digital Opportunity reports', 'Slack']
+    ['platform', 'Adobe Brand Experiences Intelligence Reports', 'Slack']
       .forEach((text) => expect(card.textContent).to.include(text));
     link.focus();
     expect(document.activeElement === link).to.equal(true);

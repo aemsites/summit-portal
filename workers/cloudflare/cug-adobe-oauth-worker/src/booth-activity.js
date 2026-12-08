@@ -220,7 +220,7 @@ function csvRows(rows) {
 export async function handleBoothActivity(request, env, session) {
   const auth = reportRequestsAuthorisation(session);
   if (auth !== 200) return reply({ error: 'Adobe OAuth access required.' }, auth);
-  if (!isDataAdmin(session)) return reply({ error: 'Admin access required. Please request this data from someone on the Digital Insights team.' }, 403);
+  if (!isDataAdmin(session)) return reply({ error: 'Admin access required. Please request this data from someone on the Brand Experiences Intelligence team.' }, 403);
   if (!['GET', 'HEAD'].includes(request.method)) return reply({ error: 'Method not allowed.' }, 405);
   if (!env.REPORT_REQUESTS?.prepare) return reply({ error: 'Booth activity is unavailable.' }, 503);
   const url = new URL(request.url);

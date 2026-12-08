@@ -57,7 +57,7 @@ export function qualifyCampaigns(modes) {
   return modes.map((mode) => ({
     ...mode,
     displayLabel: counts.get(searchText(mode.label)) > 1
-      ? `${mode.label} (${mode.campaignId ? `DIH: ${mode.campaignId}` : `Legacy: ${mode.id}`})`
+      ? `${mode.label} (${mode.campaignId ? `BEI: ${mode.campaignId}` : `Legacy: ${mode.id}`})`
       : mode.label,
   }));
 }

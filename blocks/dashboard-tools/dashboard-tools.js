@@ -12,7 +12,7 @@ const EXPORTS = [
   ['report_requested', 'Booth report requests'],
 ];
 
-const ACCESS_GUIDANCE = 'Please request this data from someone on the Digital Insights team.';
+const ACCESS_GUIDANCE = 'Please request this data from someone on the Brand Experiences Intelligence team.';
 
 export default async function init(el) {
   if (el.querySelector('.dt-usage')) return;

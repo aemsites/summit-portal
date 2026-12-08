@@ -4,7 +4,7 @@ export default function init(el) {
     <aside class="bgb-content" aria-label="Touchscreen booth staff guide">
       <div class="bgb-copy">
         <p class="bgb-eyebrow">Event staff / Touchscreen booth</p>
-        <h2>Amplify your brand visibility</h2>
+        <h2>Amplify your brand experiences</h2>
         <p class="bgb-description">Set up the screen, guide the report conversation, and answer customer questions. Your illustrated staff guide, ready on mobile or desktop.</p>
         <a class="bgb-action" href="/adobe/booth-guide">Open the staff guide <span aria-hidden="true">↗</span></a>
       </div>
