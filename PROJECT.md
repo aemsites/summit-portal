@@ -13,7 +13,11 @@ inventory: `docs/brand/2026-12-08-brand-experiences-intelligence-rebrand.md` and
 - **Static strings** in the booth, dashboard, report-download, report-request
   form, customer picker and Worker messages use the new names. The booth home
   line is **Open your personalized Brand Experiences Intelligence Report.** and
-  the activation heading is **Amplify your brand experiences**.
+  the activation heading is **Amplify your brand experiences**. "BEI" is the
+  official abbreviation, but user-visible copy always uses the full name (the
+  picker's campaign qualifier is `Brand Experiences Intelligence: <CampaignId>`,
+  the staff list label is **Brand Experiences Intelligence campaign**). The Cannes
+  "Let's talk" mailto subject is **Adobe Brand Experiences Intelligence Report**.
 - **Display-time renaming of old reports** (`workers/.../src/bei-rename.js`):
   `proxyToOrigin` rewrites proxied `text/html` (Cloudflare `HTMLRewriter`: text
   nodes outside `script`/`style`/`textarea`, plus `title`, `alt`, `aria-label`
@@ -34,11 +38,11 @@ inventory: `docs/brand/2026-12-08-brand-experiences-intelligence-rebrand.md` and
   never changed, so that is the full rollback.
 - **Out of git:** DA pages (sign-in, booth pages, dashboard, example reports)
   and the private KV staff guide (`booth-guide:current`) still need their text
-  edited; the domain, mailbox, Semrush lockup and `report-callout` Cannes mailto
-  subject are deferred. Historical design docs and dated entries below keep the
-  old names. The mapping is English only: the 36 `/pt-br/` reports
-  ("Relatório de Oportunidades Digitais") and the DA portal name "Adobe Digital
-  Opportunities Portal" are not renamed.
+  edited; the domain, mailbox and Semrush lockup/logo are deferred. Historical
+  design docs and dated entries below keep the old names. The mapping stays
+  English only by José's decision: the 36 `/pt-br/` reports ("Relatório de
+  Oportunidades Digitais") are left unchanged. The DA portal name "Adobe Digital
+  Opportunities Portal" waits for José's new customer-facing portal name.
 - **Download card:** the longer name made the `report-download` button too wide
   for phones, so it now wraps (`white-space: nowrap` removed); desktop is unchanged.
 
@@ -1723,7 +1727,7 @@ exports `Company Name`, `Website`, `Request Source`, `Campaign Name`,
 `Access Emails` (the customer's business email) after `Website` and `Customer Name`
 at the end. Customer names and emails remain admin-only in the list and export.
 New requests use `Public request form` as their source; historical source values
-are preserved. The staff list shows the BEI campaign name (labelled **BEI campaign**) as a link when the Hub
+are preserved. The staff list shows the campaign name (labelled **Brand Experiences Intelligence campaign**) as a link when the Hub
 registers a matching request through the signed private Worker endpoint, or as
 plain text if the link is unavailable. Requests with no mapping omit the campaign
 detail and export blank campaign cells. Neither the list nor the export exposes the

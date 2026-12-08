@@ -93,7 +93,7 @@ export async function handleDihShareLinkRequest(request, env) {
   const { payload, response: authError } = await authenticateDihJson(request, {
     endpoint: ENDPOINT,
     secret: env.DIH_SHARE_LINK_SECRET,
-    configurationError: 'BEI share link service is not configured',
+    configurationError: 'Brand Experiences Intelligence share link service is not configured',
   });
   if (authError) return authError;
   const tagged = Object.hasOwn(payload || {}, 'public_campaign_id');
