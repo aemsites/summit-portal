@@ -305,8 +305,8 @@ describe('session (JWT)', () => {
       expect(result.iat).toBe(now);
     });
 
-    it('returns null when iat is older than 2 days', async () => {
-      const oldIat = Math.floor(Date.now() / 1000) - 2 * 24 * 60 * 60 - 60;
+    it('returns null when iat is older than 90 days', async () => {
+      const oldIat = Math.floor(Date.now() / 1000) - 90 * 24 * 60 * 60 - 60;
       const token = await signedJwt({ purpose: 'magiclink', email: 'alice@adobe.com', iat: oldIat }, env.JWT_SECRET);
 
       const result = await verifyMagicLink(token, env);
@@ -340,11 +340,11 @@ describe('session (JWT)', () => {
       expect(result).toBeNull();
     });
 
-    it('accepts a token at exactly the 2-day boundary', async () => {
+    it('accepts a token at exactly the 90-day boundary', async () => {
       const fixedNow = 2000000000;
       vi.spyOn(Date, 'now').mockReturnValue(fixedNow * 1000);
 
-      const boundary = fixedNow - 2 * 24 * 60 * 60;
+      const boundary = fixedNow - 90 * 24 * 60 * 60;
       const token = await signedJwt({ purpose: 'magiclink', email: 'alice@adobe.com', iat: boundary }, env.JWT_SECRET);
       const result = await verifyMagicLink(token, env);
 
@@ -396,7 +396,7 @@ describe('session (JWT)', () => {
   });
 
   describe('createShareLinkToken / verifyShareLink', () => {
-    it('embeds purpose=sharelink, email and a 30-day exp', async () => {
+    it('embeds purpose=sharelink, email and a 90-day exp', async () => {
       const before = Math.floor(Date.now() / 1000);
       const token = await createShareLinkToken('alice@adobe.com', env);
 
@@ -404,7 +404,7 @@ describe('session (JWT)', () => {
       expect(payload.purpose).toBe('sharelink');
       expect(payload.email).toBe('alice@adobe.com');
       expect(payload.iat).toBeGreaterThanOrEqual(before);
-      expect(payload.exp).toBe(payload.iat + 30 * 24 * 60 * 60);
+      expect(payload.exp).toBe(payload.iat + 90 * 24 * 60 * 60);
     });
 
     it('round-trips through verifyShareLink', async () => {
@@ -415,12 +415,33 @@ describe('session (JWT)', () => {
       expect(result.purpose).toBe('sharelink');
     });
 
-    it('rejects an expired share link', async () => {
-      const past = Math.floor(Date.now() / 1000) - 10;
-      const token = await signedJwt({
-        purpose: 'sharelink', email: 'alice@adobe.com', iat: past - 100, exp: past,
-      }, env.JWT_SECRET);
+    it('rejects a share link issued more than 90 days ago', async () => {
+      const iat = Math.floor(Date.now() / 1000) - 90 * 24 * 60 * 60 - 10;
+      const claims = { purpose: 'sharelink', email: 'alice@adobe.com', iat, exp: iat + 90 * 24 * 60 * 60 };
+      const token = await signedJwt(claims, env.JWT_SECRET);
       expect(await verifyShareLink(token, env)).toBeNull();
+    });
+
+    it('extends a link issued under the 30-day policy to 90 days from issue', async () => {
+      const fixedNow = 2000000000;
+      vi.spyOn(Date, 'now').mockReturnValue(fixedNow * 1000);
+      const iat = fixedNow - 45 * 24 * 60 * 60;
+      const claims = { purpose: 'sharelink', email: 'alice@adobe.com', iat, exp: iat + 30 * 24 * 60 * 60 };
+      const token = await signedJwt(claims, env.JWT_SECRET);
+
+      const result = await verifyShareLink(token, env);
+      vi.restoreAllMocks();
+
+      expect(result).toMatchObject({ email: 'alice@adobe.com', exp: iat + 90 * 24 * 60 * 60 });
+    });
+
+    it('rejects a share link without a valid issue time', async () => {
+      const now = Math.floor(Date.now() / 1000);
+      for (const iat of [undefined, '1', now + 60]) {
+        const claims = { purpose: 'sharelink', email: 'alice@adobe.com', iat, exp: now + 60 };
+        const token = await signedJwt(claims, env.JWT_SECRET);
+        expect(await verifyShareLink(token, env)).toBeNull();
+      }
     });
 
     it('rejects a magic link token (wrong purpose)', async () => {

@@ -10,8 +10,12 @@ const SESSION_TTL = 14400; // 4 hours
 const EVENT_SESSION_TTL = 432000; // 5 days — staff/event sessions
 const STAFF_DOMAINS_DEFAULT = 'adobe.com,semrush.com';
 const COOKIE_NAME = 'auth_token';
-const MAGIC_LINK_MAX_AGE = 2 * 24 * 60 * 60; // 2 days in seconds
-const SHARE_LINK_TTL = 30 * 24 * 60 * 60; // 30 days in seconds
+// Emailed and shared links stay usable for 90 days from when they were issued.
+// Both checks measure age from `iat`, so changing this value also changes the
+// lifetime of links that were already sent.
+const LINK_LIFETIME = 90 * 24 * 60 * 60; // 90 days in seconds
+const MAGIC_LINK_MAX_AGE = LINK_LIFETIME;
+const SHARE_LINK_TTL = LINK_LIFETIME;
 const MARKER_NAME = 'signed_in';
 // Marker outlives the session by a day so a timed-out session still shows the
 // "session expired" notice when the user returns to a long-open tab.
@@ -44,7 +48,7 @@ async function signJwt(payload, secret) {
   return `${header}.${body}.${base64url(sig)}`;
 }
 
-async function verifyJwt(token, secret) {
+async function verifyJwt(token, secret, { checkExp = true } = {}) {
   const parts = token.split('.');
   if (parts.length !== 3) return null;
 
@@ -61,7 +65,7 @@ async function verifyJwt(token, secret) {
     if (!valid) return null;
 
     const payload = JSON.parse(new TextDecoder().decode(base64urlDecode(body)));
-    if (payload.exp && payload.exp < Math.floor(Date.now() / 1000)) return null;
+    if (checkExp && payload.exp && payload.exp < Math.floor(Date.now() / 1000)) return null;
 
     return payload;
   } catch {
@@ -235,7 +239,7 @@ export function clearSignedInMarkerCookie() {
   return `${MARKER_NAME}=; Path=/; Secure; SameSite=Lax; Max-Age=0`;
 }
 
-/** Create a signed JWT for use as a magic link. Valid for 2 days. */
+/** Create a signed JWT for use as a magic link. Valid for 90 days. */
 export async function createMagicLinkToken(email, env) {
   const now = Math.floor(Date.now() / 1000);
   return signJwt({ purpose: 'magiclink', email, iat: now }, env.JWT_SECRET);
@@ -244,7 +248,7 @@ export async function createMagicLinkToken(email, env) {
 /**
  * Verify a magic link JWT produced by createMagicLinkToken.
  * Tokens carry `email` and `iat` but no `exp` — freshness is enforced
- * by the iat-age check (max 2 days).
+ * by the iat-age check (max 90 days).
  * Returns the payload when valid; null otherwise.
  */
 export async function verifyMagicLink(token, env) {
@@ -258,9 +262,9 @@ export async function verifyMagicLink(token, env) {
 }
 
 /**
- * Create a signed JWT for a staff-shared link. Unlike the self-service magic
- * link (30-min iat freshness), share links carry an explicit `exp` and are
- * valid for 30 days so a customer can open the link during later follow-up.
+ * Create a signed JWT for a staff-shared link. Share links are valid for 90
+ * days so a customer can open the link during later follow-up. The `exp`
+ * claim tells callers the end date; verifyShareLink enforces `iat` + 90 days.
  *
  * `grantGroups` (optional) are authored customer email/domain CUG groups baked
  * into the link by the authenticated staff share endpoint. Exact-email grants
@@ -291,13 +295,19 @@ export async function verifyCampaignShareContext(token, env, purpose) {
 
 /**
  * Verify a share link JWT produced by createShareLinkToken.
- * Freshness is enforced by the standard `exp` check inside verifyJwt.
- * Returns the payload when valid; null otherwise.
+ * Freshness is measured from `iat`, not the signed `exp`: links issued under
+ * the earlier 30-day policy also stay valid for the current lifetime.
+ * Returns the payload, with `exp` set to the enforced end, when valid; null otherwise.
  */
 export async function verifyShareLink(token, env) {
-  const payload = await verifyJwt(token, env.JWT_SECRET);
+  const payload = await verifyJwt(token, env.JWT_SECRET, { checkExp: false });
   if (!payload || !payload.email || payload.purpose !== 'sharelink') return null;
-  return payload;
+
+  const now = Math.floor(Date.now() / 1000);
+  if (!Number.isSafeInteger(payload.iat) || payload.iat > now) return null;
+  const exp = payload.iat + SHARE_LINK_TTL;
+  if (exp < now) return null;
+  return { ...payload, exp };
 }
 
 export async function createBoothDeviceToken(binding, exp, env) {

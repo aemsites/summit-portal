@@ -105,7 +105,7 @@ Company, publication date and report notice come from the selected exact page.
 Details list all known memberships for that page, including retired campaigns.
 Choosing another format changes the memberships, Open/Edit target and share
 target together. Sharing preserves the trailing slash and uses the existing
-one-month email/copy link contract.
+three-month email/copy link contract.
 
 ## Dashboard search, pages and links
 

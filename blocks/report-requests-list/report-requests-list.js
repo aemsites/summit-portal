@@ -122,7 +122,7 @@ export default function init(el) {
             <li>Once the report is available in the dashboard, find the company and choose <strong>Share</strong>. Select the report format if prompted.</li>
             <li>Enter the customer's email and choose <strong>Send link</strong>, or use <strong>Copy link</strong> to share it yourself.</li>
           </ol>
-          <p class="dashboard-resource-copy">Magic links work for one month, with no customer sign-in. This list does not generate or send reports.</p>
+          <p class="dashboard-resource-copy">Magic links work for three months, with no customer sign-in. This list does not generate or send reports.</p>
           <div class="dashboard-resource-actions">
             <a href="/adobe/dashboard?tab=insights">Find and share a report</a>
           </div>

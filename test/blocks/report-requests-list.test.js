@@ -174,7 +174,7 @@ describe('report-requests-list', () => {
     ]);
     expect(block.querySelector('.dashboard-resource-actions a').getAttribute('href')).to.equal('/adobe/dashboard?tab=insights');
     expect(block.querySelector('a[href="/request-report"]').textContent).to.equal('Open public request form');
-    ['Share', 'Send link', 'Copy link', 'one month', 'does not generate or send reports'].forEach((text) => {
+    ['Share', 'Send link', 'Copy link', 'three months', 'does not generate or send reports'].forEach((text) => {
       expect(block.querySelector('aside').textContent).to.include(text);
     });
     expect(block.querySelectorAll('h1')).to.have.length(1);

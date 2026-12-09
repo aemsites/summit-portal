@@ -101,7 +101,7 @@ describe('DIH service share links', () => {
     vi.unstubAllGlobals();
   });
 
-  it('should accept a fixed Python HMAC vector and mint a genuine 30-day token for a nonstaff actor', async () => {
+  it('should accept a fixed Python HMAC vector and mint a genuine 90-day token for a nonstaff actor', async () => {
     const response = await worker.fetch(request(BODY, { mac: PYTHON_MAC }), env);
     expect(response.status).toBe(200);
     expect(response.headers.get('Cache-Control')).toBe('private, no-store');
@@ -113,7 +113,7 @@ describe('DIH service share links', () => {
       email: 'share-link@acme.com',
       groups: ['acme.com'],
       iat: NOW,
-      exp: NOW + 30 * 24 * 60 * 60,
+      exp: NOW + 90 * 24 * 60 * 60,
     });
   });
 
@@ -205,13 +205,13 @@ describe('DIH service share links', () => {
       const url = new URL(data.link);
       expect(Object.keys(data).sort()).toEqual(['expires_at', 'link', 'result']);
       expect(data.result).toBe('link');
-      expect(data.expires_at).toBe('2026-12-05T14:00:00.000Z');
+      expect(data.expires_at).toBe('2027-02-03T14:00:00.000Z');
       expect(url.pathname).toBe(`${REPORT}/`);
       expect([...url.searchParams.keys()]).toEqual(['token']);
       const token = url.searchParams.get('token');
       expect(await verifyShareLink(token, env)).toMatchObject({
         groups: ['demo.example'],
-        exp: 1796479200,
+        exp: 1801663200,
       });
       vi.spyOn(Date, 'now').mockReturnValue(Date.parse(data.expires_at));
       expect(await verifyShareLink(token, env)).not.toBeNull();
@@ -222,7 +222,7 @@ describe('DIH service share links', () => {
       expect(expired.headers.has('Set-Cookie')).toBe(false);
     });
 
-    it('gives two exports of the same campaign report independent 30-day expiries', async () => {
+    it('gives two exports of the same campaign report independent 90-day expiries', async () => {
       campaignOrigin();
       const day = 24 * 60 * 60;
       const setDay = (offset) => vi.spyOn(Date, 'now').mockReturnValue((NOW + offset * day) * 1000);
@@ -245,20 +245,20 @@ describe('DIH service share links', () => {
       const first = await mint(CAMPAIGNS[0]);
       setDay(14);
       const second = await mint(CAMPAIGNS[0]);
-      expect(first.expires_at).toBe('2026-12-05T14:00:00.000Z');
-      expect(second.expires_at).toBe('2026-12-19T14:00:00.000Z');
+      expect(first.expires_at).toBe('2027-02-03T14:00:00.000Z');
+      expect(second.expires_at).toBe('2027-02-17T14:00:00.000Z');
       expect(first.link).not.toBe(second.link);
       await expectReport(first.link);
 
-      setDay(30);
+      setDay(90);
       await expectReport(first.link);
-      setDay(31);
+      setDay(91);
       await expectExpired(first.link);
       await expectReport(second.link);
 
-      setDay(44);
+      setDay(104);
       await expectReport(second.link);
-      setDay(45);
+      setDay(105);
       await expectExpired(second.link);
     });
 
