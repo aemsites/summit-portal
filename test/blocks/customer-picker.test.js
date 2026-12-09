@@ -352,7 +352,7 @@ describe('customer-picker › share-form', () => {
     expect(form.querySelector('.cp-share-input')).to.exist;
     expect(form.querySelector('.cp-share-send')).to.exist;
     expect(form.querySelector('.cp-share-copy')).to.exist;
-    expect(form.querySelector('.cp-share-hint').textContent).to.include('Works for one month.');
+    expect(form.querySelector('.cp-share-hint').textContent).to.include('Works for three months.');
   });
 
   it('returns null when the company has no folder', () => {
@@ -1229,7 +1229,7 @@ describe('customer-picker › reports-first dashboard', () => {
     select.dispatchEvent(new Event('change', { bubbles: true }));
     expect([...document.querySelectorAll('.cp-campaign-memberships li')].map((node) => node.textContent))
       .to.deep.equal(['Roadshow 1']);
-    expect(document.querySelector('.cp-share-hint').textContent).to.include('one month');
+    expect(document.querySelector('.cp-share-hint').textContent).to.include('three months');
     document.querySelector('.cp-share-copy').click();
     await tick();
     const request = fetchStub.getCalls().find((call) => call.args[0] === '/auth/sharelink');

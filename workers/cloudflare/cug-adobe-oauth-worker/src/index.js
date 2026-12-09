@@ -378,7 +378,7 @@ const handleRequest = async (request, env, ctx) => {
     cleanUrl.searchParams.delete(CAMPAIGN_SHARE_CONTEXT);
     // eslint-disable-next-line no-console
     console.log(`[magiclink] token present on ${url.pathname}`);
-    // Accept both the 2-day self-service magic link and the 30-day staff share
+    // Accept both the 90-day self-service magic link and the 90-day staff share
     // link — either can establish link-based access without an IMS round-trip.
     const claims = (await verifyMagicLink(magicToken, env))
       || (await verifyShareLink(magicToken, env));
@@ -426,7 +426,7 @@ const handleRequest = async (request, env, ctx) => {
       && grants.some((group) => normalizeCugGroup(group) === email);
     const groups = [...new Set(exactGrant ? grants : [domain, ...grants])];
     const ttl = sessionTtlForEmail(email, env);
-    // 'sharelink' purpose → staff-shared 30-day link; anything else here is the
+    // 'sharelink' purpose → staff-shared 90-day link; anything else here is the
     // self-service magic link. Both are link-borne, so neither is a verified
     // viewer identity — telemetry will record the method but withhold the email.
     const method = claims.purpose === 'sharelink' ? 'sharelink' : 'magiclink';

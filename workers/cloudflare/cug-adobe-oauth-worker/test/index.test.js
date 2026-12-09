@@ -664,10 +664,10 @@ describe('index (request routing)', () => {
       expect(cookies.some((c) => c.startsWith('signed_in=1'))).toBe(true);
     });
 
-    it('creates a session for a valid 30-day share link token', async () => {
+    it('creates a session for a valid 90-day share link token', async () => {
       const now = Math.floor(Date.now() / 1000);
       const token = await signedJwt({
-        purpose: 'sharelink', email: 'tim@apple.com', iat: now, exp: now + 30 * 24 * 60 * 60,
+        purpose: 'sharelink', email: 'tim@apple.com', iat: now, exp: now + 90 * 24 * 60 * 60,
       }, env.JWT_SECRET);
 
       const resp = await worker.fetch(
@@ -703,9 +703,9 @@ describe('index (request routing)', () => {
     });
 
     it('redirects an expired share link to /login preserving the page', async () => {
-      const past = Math.floor(Date.now() / 1000) - 10;
+      const iat = Math.floor(Date.now() / 1000) - 90 * 24 * 60 * 60 - 10;
       const token = await signedJwt({
-        purpose: 'sharelink', email: 'tim@apple.com', iat: past - 100, exp: past,
+        purpose: 'sharelink', email: 'tim@apple.com', iat, exp: iat + 90 * 24 * 60 * 60,
       }, env.JWT_SECRET);
 
       const resp = await worker.fetch(
@@ -717,8 +717,8 @@ describe('index (request routing)', () => {
       expect(resp.headers.get('Location')).toBe('https://mysite.com/login?redirect=%2Fmembers%2Fapple%2F');
     });
 
-    it('redirects an expired magic link (iat > 2 days) to /login preserving the page', async () => {
-      const oldIat = Math.floor(Date.now() / 1000) - 2 * 24 * 60 * 60 - 60;
+    it('redirects an expired magic link (iat > 90 days) to /login preserving the page', async () => {
+      const oldIat = Math.floor(Date.now() / 1000) - 90 * 24 * 60 * 60 - 60;
       const token = await signedJwt({ purpose: 'magiclink', email: 'alice@adobe.com', iat: oldIat }, env.JWT_SECRET);
 
       const resp = await worker.fetch(

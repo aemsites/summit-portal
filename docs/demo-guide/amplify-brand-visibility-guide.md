@@ -33,7 +33,7 @@ This is a guided report conversation. You do not need to tour every section, and
 | 1:00-2:45 | Follow their priority: LLM visibility, Search performance or Performance insights. | "Which finding matters most to your business?" |
 | 2:45-3:30 | Always check Performance insights for major issues, even in an AI or SEO conversation. | "Let's also check whether slow or unresponsive pages could affect the people reaching your site." |
 | 3:30-4:30 | Choose one finding and a next step. | "Which customer question, search topic or important page should we investigate first?" |
-| 4:30-5:00 | Email the existing company report if wanted; clear the screen. | "You can use the emailed link to open and download the report for 30 days." |
+| 4:30-5:00 | Email the existing company report if wanted; clear the screen. | "You can use the emailed link to open and download the report for 90 days." |
 
 ### If you have only 90 seconds
 
@@ -84,7 +84,7 @@ Before each shift, use [Readiness and recovery](#15-readiness-and-recovery).
 
 ### When a company report is not available
 
-Use **Industry demos**. Agree team follow-up: a report can be generated later and sent as a **magic link valid for 30 days** to open and download it.
+Use **Industry demos**. Agree team follow-up: a report can be generated later and sent as a **magic link valid for 90 days** to open and download it.
 
 Confirm the website and contact details separately. The booth does not request or generate reports; do not promise a delivery time.
 
@@ -236,7 +236,7 @@ Select **Finish reading my report** to open the closing screen.
 
 *Figure 10. The company-report closing screen. Swipe left or right through the three previews, or tap a side preview.*
 
-**Email my report** sends a **magic link to the registration email used for lookup**. The visitor can use it on their own device to access the report and download its PDF for **30 days from issue**. Downloads are not opened on the shared booth screen.
+**Email my report** sends a **magic link to the registration email used for lookup**. The visitor can use it on their own device to access the report and download its PDF for **90 days from issue**. Downloads are not opened on the shared booth screen.
 
 Check the on-screen send result, then select **Finish and clear this screen**. Emailing a report does not request sales contact; agree any follow-up separately.
 
@@ -389,7 +389,7 @@ Keep the next step specific to the visitor's business. Agree a question, page, o
 | "We already have an SEO tool." | "That gives us useful context. SEO traffic and AI-answer visibility measure different parts of discovery. Let's compare what you already track with one AI question your customers care about." |
 | "How do we know this is worth doing now?" | "Let's avoid a broad commitment. Pick one important page or topic, an owner and a success measure, then agree a small test and review date." |
 | "Can you fix this or guarantee an uplift now?" | "The booth doesn't change your site, and the result isn't guaranteed. Let's choose a focused action and measure it against a baseline with your team." |
-| "Our company isn't available." | "We can use an industry example today and agree a follow-up. The team can generate your report later and send a magic link valid for 30 days to access and download it." |
+| "Our company isn't available." | "We can use an industry example today and agree a follow-up. The team can generate your report later and send a magic link valid for 90 days to access and download it." |
 
 **If you cannot answer confidently:** "I don't want to guess. Let's capture that question for the team." Surface uncertain data, missing coverage or incorrect content to **José Correia** and the booth lead. Do not promise a delivery time or product capability you have not confirmed.
 
@@ -411,7 +411,7 @@ Keep the next step specific to the visitor's business. Agree a question, page, o
 | Situation | Staff response |
 | --- | --- |
 | Login fails | Check the staff sign-in link and credentials privately. If it still fails, tell José Correia and the booth lead. Never display the password to visitors. |
-| Company report unavailable | Check the email; use Industry demos. Agree team follow-up for a later report and 30-day magic link; do not promise timing. |
+| Company report unavailable | Check the email; use Industry demos. Agree team follow-up for a later report and 90-day magic link; do not promise timing. |
 | Data is missing | Say the evidence is unavailable and use a signal that is present. A blank, dash, or failed test with N/A is not proof of zero visibility or zero performance. |
 | Wrong website or questionable result | Stop interpreting it. Check the website, dates and market. Flag it to José Correia and the booth lead; use an example if needed. |
 | Entry returns during a pause | An inactive session can reset. Check Entry is clean, then reopen the report or example. Never use browser Back to restore a previous visitor's report. |

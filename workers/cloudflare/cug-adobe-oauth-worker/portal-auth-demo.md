@@ -23,7 +23,7 @@ Walkthrough of the main use cases for the Cloudflare CUG worker with Adobe IMS a
 
 ## DIH server-to-server share links (deployment pending)
 
-DIH users can copy a 30-day Customer Portal link without opening the Portal
+DIH users can copy a 90-day Customer Portal link without opening the Portal
 dashboard. **Any authenticated DIH user** may request it; the Portal applies no
 additional actor-domain or staff-role restriction. The DIH backend must authenticate
 the user and supply their email. `actor_email` is audit context, not a recipient
@@ -45,7 +45,7 @@ These are operator instructions, not steps performed by this source change:
    Secrets are not inherited across Wrangler environments. Never add real values
    to `wrangler.toml`, source, examples, browser assets, or logs.
 3. Coordinate Worker deployment with backend configuration and verify a synthetic
-   request against an approved customer page. Confirm token redemption, 30-day
+   request against an approved customer page. Confirm token redemption, 90-day
    expiry, no email delivery, and `Cache-Control: private, no-store`.
    Source tests and `wrangler deploy --dry-run` do not deploy the endpoint.
 
@@ -90,7 +90,7 @@ service authentication. Keep the existing IMS client configuration unchanged.
 
 Success is `200` with
 `{"result":"link","link":"https://<request-origin>/<page-path>?token=<signed-token>"}`.
-The existing minting logic issues the same 30-day share JWT using `JWT_SECRET`,
+The existing minting logic issues the same 90-day share JWT using `JWT_SECRET`,
 not the HMAC service secret. It selects the longest covering CUG mapping scope,
 prefers sheet groups over live headers over mapping groups, and excludes staff
 domains and exact staff emails. The actor is never granted access through their
@@ -100,7 +100,7 @@ Tagged responses add `expires_at`, the UTC ISO timestamp of the token's actual
 expiry. The token remains valid through that Unix second, inclusive. The URL's
 only query parameter is `token`; the signed JWT binds the campaign to the exact
 report path. The Worker strips the bearer before delivering any report HTML.
-Each new issuance starts its own 30-day window without extending or invalidating
+Each new issuance starts its own 90-day window without extending or invalidating
 previously issued URLs. A link opens the currently published content at its
 original path, subject to current access rules; refreshing that report does not
 change the campaign attached to an existing link.

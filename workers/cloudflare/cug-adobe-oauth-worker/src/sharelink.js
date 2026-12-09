@@ -43,7 +43,7 @@ function scopeCoversPath(scope, targetPath) {
 async function dispatchReportEmail(email, shareLinkUrl, org, env) {
   const recipientDomain = email.split('@')[1];
   // The dedicated sharelink template is not yet provisioned; preserve the
-  // existing magiclink template and 30-day share grant.
+  // existing magiclink template and 90-day share grant.
   const templateName = templateForOrg('magiclink', org);
   log(`sending share link to domain=${recipientDomain} template=${templateName} (interim: magiclink template)`);
   try {
@@ -150,7 +150,7 @@ export async function createAuthorizedShareLink(request, env, path, options = {}
     tokenEmail = email;
   }
 
-  // --- Mint a long-lived (30-day) signed share token ---
+  // --- Mint a long-lived (90-day) signed share token ---
   let link;
   let expiry;
   try {
