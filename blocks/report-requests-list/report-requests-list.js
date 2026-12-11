@@ -49,7 +49,7 @@ function requestRow(request, admin) {
     detailsRow('Request source', request.request_source),
   );
   if (request.campaign_name) {
-    details.append(detailsRow('DIH campaign', request.campaign_name, request.campaign_link));
+    details.append(detailsRow('Brand Experiences Intelligence campaign', request.campaign_name, request.campaign_link));
   }
   if (request.job_title) details.append(detailsRow('Role', request.job_title));
   if (request.primary_market) details.append(detailsRow('Market', request.primary_market));
@@ -93,8 +93,8 @@ export default function init(el) {
         <h1>Report requests</h1>
         <p class="dashboard-intro">Review customer requests, request a report, then share it from the dashboard.</p>
       </div>
-      <nav class="rrl-request-actions dashboard-request-more" aria-label="Request reports in Digital Insights Hub">
-        <span>Generate reports in Digital Insights Hub</span>
+      <nav class="rrl-request-actions dashboard-request-more" aria-label="Request reports in Brand Experiences Intelligence">
+        <span>Generate reports in Brand Experiences Intelligence</span>
         <div>
           <a href="https://digital-insights.corp.adobe.com/request-report">Request one report</a>
           <a class="rrl-bulk" href="https://digital-insights.corp.adobe.com/insights-campaigns">Request in bulk</a>
@@ -110,7 +110,7 @@ export default function init(el) {
           <label><span>Filter by campaign name</span><input class="rrl-campaign" type="search" placeholder="All campaigns"></label>
           <a class="rrl-export" href="/api/report-requests.xlsx">Export Excel</a>
         </div>
-        <p>Upload the exported Excel (.xlsx) file directly when adding a campaign batch in Digital Insights Hub. No conversion is needed.</p>
+        <p>Upload the exported Excel (.xlsx) file directly when adding a campaign batch in Brand Experiences Intelligence. No conversion is needed.</p>
         <p class="rrl-privacy">Customer names and emails are visible to admins only and are excluded from your Excel export.</p>
       </section>
       <aside id="rrl-guidance" class="dashboard-resources" aria-labelledby="rrl-guidance-title" tabindex="-1">
@@ -118,7 +118,7 @@ export default function init(el) {
         <section class="dashboard-resource-card">
           <h3>Send a report to a customer</h3>
           <ol class="rrl-steps">
-            <li>Request one report or a bulk campaign in Digital Insights Hub using the buttons above.</li>
+            <li>Request one report or a bulk campaign in Brand Experiences Intelligence using the buttons above.</li>
             <li>Once the report is available in the dashboard, find the company and choose <strong>Share</strong>. Select the report format if prompted.</li>
             <li>Enter the customer's email and choose <strong>Send link</strong>, or use <strong>Copy link</strong> to share it yourself.</li>
           </ol>

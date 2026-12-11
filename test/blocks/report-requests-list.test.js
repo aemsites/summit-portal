@@ -150,7 +150,7 @@ describe('report-requests-list', () => {
     init(block);
     await settle();
     const campaign = (row) => [...row.querySelectorAll('dl > div')]
-      .find((detail) => detail.querySelector('dt').textContent === 'DIH campaign');
+      .find((detail) => detail.querySelector('dt').textContent === 'Brand Experiences Intelligence campaign');
     const [mapped, nameOnly, invalidUrl, direct] = block.querySelectorAll('.rrl-row');
     const link = campaign(mapped).querySelector('a');
     expect(link.getAttribute('href')).to.equal(campaignUrl);
@@ -167,7 +167,7 @@ describe('report-requests-list', () => {
     const block = makeBlock();
     init(block);
     await settle();
-    const actions = block.querySelector('nav[aria-label="Request reports in Digital Insights Hub"]');
+    const actions = block.querySelector('nav[aria-label="Request reports in Brand Experiences Intelligence"]');
     expect([...actions.querySelectorAll('a')].map((link) => [link.textContent, link.href])).to.deep.equal([
       ['Request one report', 'https://digital-insights.corp.adobe.com/request-report'],
       ['Request in bulk', 'https://digital-insights.corp.adobe.com/insights-campaigns'],

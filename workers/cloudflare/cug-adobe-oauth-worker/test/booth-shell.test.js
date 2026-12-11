@@ -41,10 +41,10 @@ describe('bundled booth shell and exact report injection', () => {
     expect(html).toContain('/scripts/booth.js');
     expect(html).toContain('/scripts/booth.js?v=booth-request-form-2');
     expect(html).toContain('/styles/booth.css?v=booth-request-form-2');
-    expect(html).toContain('Amplify your brand visibility');
-    expect(html).toContain('<title>Digital Opportunity Report / booth</title>');
-    expect(html).toContain('<div class="eyebrow">Digital Opportunity Report</div>');
-    const offer = '<p class="lead">Open your personalized brand visibility report.</p>';
+    expect(html).toContain('Amplify your brand experiences');
+    expect(html).toContain('<title>Adobe Brand Experiences Intelligence Report / booth</title>');
+    expect(html).toContain('<div class="eyebrow">Adobe Brand Experiences Intelligence Report</div>');
+    const offer = '<p class="lead">Open your personalized Brand Experiences Intelligence Report.</p>';
     expect(html).toContain(offer);
     expect(html.replace(offer, '')).not.toMatch(/brand\s+visibility\s+report/i);
     expect(html).toContain('<h1 id="welcome-heading">See where your brand appears in AI search.</h1>');

@@ -252,7 +252,7 @@ describe('report catalog', () => {
     expect(searchCampaigns(modes, 'not present')).to.deep.equal([]);
   });
 
-  it('qualifies same-named legacy and DIH campaigns without merging them', () => {
+  it('qualifies same-named legacy and Brand Experiences Intelligence campaigns without merging them', () => {
     const modes = qualifyCampaigns([
       { id: 'paris', label: 'Paris', column: 'Paris 2026' },
       { id: 'dih-cv_first', label: 'Paris', column: 'DIH cv_first', campaignId: 'cv_first' },
@@ -260,7 +260,7 @@ describe('report catalog', () => {
     ]);
     expect(modes.map((m) => m.id)).to.deep.equal(['paris', 'dih-cv_first', 'dih-cv_second']);
     expect(modes[0].displayLabel).to.include('Legacy').and.include('paris');
-    expect(modes[1].displayLabel).to.include('DIH').and.include('cv_first');
+    expect(modes[1].displayLabel).to.include('Brand Experiences Intelligence: cv_first').and.include('cv_first');
     expect(modes[2].displayLabel).to.include('cv_second');
     expect(new Set(modes.map((m) => m.displayLabel)).size).to.equal(3);
   });

@@ -387,7 +387,7 @@ export function mountBooth(root = document) {
       if (summary) {
         const site = root.createElement('strong');
         site.textContent = website;
-        summary.replaceChildren('Your request for ', site, ' is with Adobe. Your Adobe team will prepare your Digital Opportunity Report and follow up with you.');
+        summary.replaceChildren('Your request for ', site, ' is with Adobe. Your Adobe team will prepare your Adobe Brand Experiences Intelligence Report and follow up with you.');
       }
       const confirm = () => {
         show('requested');

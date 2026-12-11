@@ -36,6 +36,7 @@ import {
 } from './booth-shell.js';
 import { serveBoothGuide } from './booth-guide.js';
 import injectReportLastUpdated from './report-date.js';
+import { renameLegacyResponse } from './bei-rename.js';
 import {
   CAMPAIGN_SHARE_CONTEXT, CAMPAIGN_SHARE_ACTIVITY_PATH, CAMPAIGN_SHARE_COOKIE_PREFIX,
   campaignShareNavigation, injectCampaignShare, handleCampaignShareActivity,
@@ -125,6 +126,7 @@ async function proxyToOrigin(request, env, url) {
   }
   resp.headers.delete('age');
   resp.headers.delete('x-robots-tag');
+  resp = await renameLegacyResponse(resp, request, url, env);
   return { response: resp, redirected };
 }
 

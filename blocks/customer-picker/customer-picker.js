@@ -156,7 +156,7 @@ export function buildNavModel(eventModes) {
   return [
     {
       id: 'reports',
-      label: 'Digital Opportunity Reports',
+      label: 'Adobe Brand Experiences Intelligence Reports',
       modes: [
         { id: DEFAULT_MODE, label: 'All reports', kind: 'all' },
         { id: 'portal', label: 'Adobe Summit 2026', kind: 'event' },
@@ -209,7 +209,7 @@ export function contextCopy(mode, total) {
   if (!mode || mode.id === 'accounts') return null;
   if (mode.kind === 'all') {
     return {
-      text: `Every Digital Opportunity Report we have generated — one card per website. ${fmtCount(total)} total.`,
+      text: `Every Adobe Brand Experiences Intelligence Report we have generated — one card per website. ${fmtCount(total)} total.`,
       action: null,
     };
   }
@@ -339,7 +339,7 @@ export function groupInsightsByWebsite(rows) {
           .map(([format, v]) => ({ format, label: EVENT_FORMATS[format], folder: v.folder }))
           .sort((a, b) => a.label.localeCompare(b.label));
         const bare = mostRecent(g.variants.filter((v) => v.variant === ''));
-        if (bare) formats.unshift({ format: '', label: 'Digital Opportunity Report', folder: bare.folder });
+        if (bare) formats.unshift({ format: '', label: 'Adobe Brand Experiences Intelligence Report', folder: bare.folder });
         folder = formats[0].folder;
       } else {
         folder = mostRecent(g.variants).folder;
@@ -872,7 +872,7 @@ function buildCampaignPicker(id, onChange) {
 function renderTable(rows, openDialog, recordOpen) {
   const table = node('table', 'cp-table');
   table.setAttribute('role', 'table');
-  const caption = node('caption', 'cp-visually-hidden', 'Digital Opportunity Reports');
+  const caption = node('caption', 'cp-visually-hidden', 'Adobe Brand Experiences Intelligence Reports');
   const head = node('thead');
   const headerRow = node('tr');
   ['Company', 'Website', 'Published', 'Actions'].forEach((title) => {

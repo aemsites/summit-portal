@@ -369,7 +369,7 @@ describe('customer-picker › buildNavModel', () => {
   it('splits the modes into exactly two families', () => {
     const model = buildNavModel(EVENT_MODES);
     expect(model.map((f) => f.id)).to.deep.equal(['reports', 'accounts']);
-    expect(model[0].label).to.equal('Digital Opportunity Reports');
+    expect(model[0].label).to.equal('Adobe Brand Experiences Intelligence Reports');
     expect(model[1].label).to.equal('Accounts');
   });
 
@@ -449,7 +449,7 @@ const ACCOUNTS_MODE = { id: 'accounts', label: 'Accounts', kind: 'all' };
 describe('customer-picker › contextCopy', () => {
   it('describes All reports as everything we have generated, with a thousands-separated count', () => {
     expect(contextCopy(ALL_MODE, 4035)).to.deep.equal({
-      text: 'Every Digital Opportunity Report we have generated — one card per website. 4,035 total.',
+      text: 'Every Adobe Brand Experiences Intelligence Report we have generated — one card per website. 4,035 total.',
       action: null,
     });
   });
@@ -500,7 +500,7 @@ describe('customer-picker › buildNav', () => {
   it('renders exactly two primary tabs', () => {
     const { el } = buildNav(model(), () => {});
     const labels = [...el.querySelectorAll('.cp-family-btn')].map((b) => b.textContent);
-    expect(labels).to.deep.equal(['Digital Opportunity Reports', 'Accounts']);
+    expect(labels).to.deep.equal(['Adobe Brand Experiences Intelligence Reports', 'Accounts']);
   });
 
   it('renders one chip per reports mode, in model order', () => {
@@ -609,12 +609,12 @@ describe('customer-picker › applyFilter', () => {
 });
 
 describe('customer-picker › report naming', () => {
-  it('calls the bare report a Digital Opportunity Report', () => {
+  it('calls the bare report an Adobe Brand Experiences Intelligence Report', () => {
     const [card] = groupInsightsByWebsite([
       { Report: 'schiphol.nl', Folder: '/accounts/s/schiphol/insights/schiphol-nl/', Created: '1.05.2026' },
       { Report: 'schiphol.nl', Folder: '/accounts/s/schiphol/insights/schiphol-nl/cannes-2026/', Created: '2.05.2026' },
     ]);
-    expect(card.formats[0].label).to.equal('Digital Opportunity Report');
+    expect(card.formats[0].label).to.equal('Adobe Brand Experiences Intelligence Report');
   });
 });
 

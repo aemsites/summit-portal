@@ -2,6 +2,50 @@
 
 ## Overview
 
+**Brand Experiences Intelligence rebrand (December 8; not deployed, ships with the Hub report rename):**
+Digital Insights is now **Brand Experiences Intelligence (BEI)**. The customer
+report is the **Adobe Brand Experiences Intelligence Report**; the internal tool
+is **Brand Experiences Intelligence** (no "Hub", no "Adobe"). Decision record and
+inventory: `docs/brand/2026-12-08-brand-experiences-intelligence-rebrand.md` and
+`docs/brand/2026-12-08-bei-rebrand-inventory.md` in
+`Adobe-AEM-Foundation/digital-insights-hub`.
+
+- **Static strings** in the booth, dashboard, report-download, report-request
+  form, customer picker and Worker messages use the new names. The booth home
+  line is **Open your personalized Brand Experiences Intelligence Report.** and
+  the activation heading is **Amplify your brand experiences**. "BEI" is the
+  official abbreviation, but user-visible copy always uses the full name (the
+  picker's campaign qualifier is `Brand Experiences Intelligence: <CampaignId>`,
+  the staff list label is **Brand Experiences Intelligence campaign**). The Cannes
+  "Let's talk" mailto subject is **Adobe Brand Experiences Intelligence Report**.
+- **Display-time renaming of old reports** (`workers/.../src/bei-rename.js`):
+  `proxyToOrigin` rewrites proxied `text/html` (Cloudflare `HTMLRewriter`: text
+  nodes outside `script`/`style`/`textarea`, plus `title`, `alt`, `aria-label`
+  and `meta content`) and string values of proxied JSON. Ordered mapping, first
+  match wins, Title Case and UPPER CASE only: Adobe/Brand Visibility
+  Report/Assessment, (Adobe) Digital Opportunity Report → Adobe Brand Experiences
+  Intelligence Report(s); Digital Insights Hub → Brand Experiences Intelligence;
+  Digital Insights Report/team (not after "Adobe") → Brand Experiences
+  Intelligence Report/team. Never rewritten: Adobe Brand Visibility (product),
+  Brand Visibility alone, Adobe Digital Insights (research organization), URLs,
+  `href`/`src`, classes, `data-*`, JSON keys, URL-like values.
+- **Stored PDFs** are never rewritten. `{site}-digital-opportunity-v2-report.pdf`
+  is served with `Content-Disposition: inline; filename="{site}-brand-experiences-intelligence-report.pdf"`.
+  Summit 2026 (`-adobe-summit-2026-report.pdf`), `extensive` and ASO PDFs keep
+  their names.
+- **Switch:** `BEI_RENAME_LEGACY_NAMES = "true"` in both `wrangler.toml` var
+  blocks. Set it to anything else and redeploy to switch off; stored content was
+  never changed, so that is the full rollback.
+- **Out of git:** DA pages (sign-in, booth pages, dashboard, example reports)
+  and the private KV staff guide (`booth-guide:current`) still need their text
+  edited; the domain, mailbox and Semrush lockup/logo are deferred. Historical
+  design docs and dated entries below keep the old names. The mapping stays
+  English only by José's decision: the 36 `/pt-br/` reports ("Relatório de
+  Oportunidades Digitais") are left unchanged. The DA portal name "Adobe Digital
+  Opportunities Portal" waits for José's new customer-facing portal name.
+- **Download card:** the longer name made the `report-download` button too wide
+  for phones, so it now wraps (`white-space: nowrap` removed); desktop is unchanged.
+
 **Direct Excel company-list export (December 2; deployment pending):**
 Report requests now offer **Export Excel** at `/api/report-requests.xlsx`.
 The real `.xlsx` workbook has a first sheet named `Companies`, ready to upload
@@ -323,10 +367,11 @@ A personalized digital performance report delivered to Adobe Summit attendees wh
 
 The current content is a **sample report for Nike**, used during development. In production, the same block system will generate unique reports for each Summit attendee's site.
 
-**Canonical report name:** **Digital Opportunity Report**, including booth labels,
-page titles and review/export wording. **Adobe Brand Visibility** remains the
-product/brand identity, not an alternative report name. The approved
-**Amplify your brand visibility** marketing heading remains configurable through
+**Canonical report name:** **Adobe Brand Experiences Intelligence Report** (since December 8, 2026;
+previously Digital Opportunity Report), including booth labels, page titles and
+review/export wording. **Adobe Brand Visibility** remains the product name, not
+an alternative report name. The approved
+**Amplify your brand experiences** marketing heading remains configurable through
 the bounded `heading` parameter; `brand=adobe|semrush` is unchanged. See
 [`CONTEXT.md`](CONTEXT.md) for the domain glossary.
 
@@ -600,7 +645,7 @@ email send or visitor reset was performed. Close old report/login tabs and
 reopen `/booth?touchscreen=1` so new marked report URLs and renewal code are used.
 
 The lead-history privacy exclusions apply to the new **server-side action events**. Existing ordinary portal browser analytics are unchanged.
-- `/request-report` — public QR-code lead intake for a Digital Opportunity Report, authored in DA with an empty `report-request-form` block. It must receive a `turnstile-sitekey` metadata value before launch. It submits only to the same-origin Worker endpoint and never starts report generation.
+- `/request-report` — public QR-code lead intake for an Adobe Brand Experiences Intelligence Report, authored in DA with an empty `report-request-form` block. It must receive a `turnstile-sitekey` metadata value before launch. It submits only to the same-origin Worker endpoint and never starts report generation.
 - `/adobe/report-requests` — Adobe-IMS-only Sales follow-up list, authored in DA with an empty `report-requests-list` block and linked prominently from `/adobe/dashboard`. The existing `/adobe**` CUG rule protects the page; the Worker additionally enforces real Adobe OAuth plus an `@adobe.com` identity before exposing lead data.
 - `/example-report/frescopa` — public, delivery-published FrescoPa sample report. It is a self-contained copy of the approved FrescoPa landing page and PDF, separate from the protected customer route under `/accounts/f/frescopa/`.
 
@@ -1682,7 +1727,7 @@ exports `Company Name`, `Website`, `Request Source`, `Campaign Name`,
 `Access Emails` (the customer's business email) after `Website` and `Customer Name`
 at the end. Customer names and emails remain admin-only in the list and export.
 New requests use `Public request form` as their source; historical source values
-are preserved. The staff list shows the DIH campaign name as a link when the Hub
+are preserved. The staff list shows the campaign name (labelled **Brand Experiences Intelligence campaign**) as a link when the Hub
 registers a matching request through the signed private Worker endpoint, or as
 plain text if the link is unavailable. Requests with no mapping omit the campaign
 detail and export blank campaign cells. Neither the list nor the export exposes the
@@ -1699,7 +1744,7 @@ The schema was checked against
 Fetches nav content and renders the Adobe logo, site title ("Adobe Summit Portal"), a help icon button, and a dark mode toggle button (half-moon icon) on the right edge. Preference is persisted in localStorage. The actions section renders auth-aware user info from `/auth/me`: signed in → email + Sign out + My Portal; signed out → a **Sign in** link that carries `?redirect=<current path>` so re-auth returns the user to the page they were on. When the non-HttpOnly `signed_in` marker cookie is present but `/auth/me` is unauthenticated, the header shows a small **"Your session expired"** notice (`.user-session-expired`) instead of failing silently — distinguishing a lapsed session from a never-signed-in visitor. The report date is shown by `report-hero` (insight variant) as **Report generated: Month D, YYYY**, not in the header.
 
 ### customer-picker
-Staff-facing search/share surface with **two-level navigation** — a primary family control (**Digital Opportunity Reports** / **Accounts**) over a secondary chip row of report sets (**All reports**, **Adobe Summit 2026**, then one chip per event, **authored in DA — no code change per event**) — plus A–Z letter nav, per-format report links, and per-page sharing via `/auth/sharelink`. Data is fetched live from four DA sheets under `/data/`: `account-list.json` (Accounts), `company-list.json` (Adobe Summit 2026), `insights-list.json` (All reports + event membership), and `event-tabs.json` (which event tabs exist); CUG email domains come from `/closed-user-groups.json`.
+Staff-facing search/share surface with **two-level navigation** — a primary family control (**Adobe Brand Experiences Intelligence Reports** / **Accounts**) over a secondary chip row of report sets (**All reports**, **Adobe Summit 2026**, then one chip per event, **authored in DA — no code change per event**) — plus A–Z letter nav, per-format report links, and per-page sharing via `/auth/sharelink`. Data is fetched live from four DA sheets under `/data/`: `account-list.json` (Accounts), `company-list.json` (Adobe Summit 2026), `insights-list.json` (All reports + event membership), and `event-tabs.json` (which event tabs exist); CUG email domains come from `/closed-user-groups.json`.
 
 **Field icons.** `icons/dashboard-search.svg` and `icons/dashboard-chevron.svg` are CSS background images on the search input and campaign trigger. Keep their `viewBox` at `0 0 24 24` (the grid the paths are drawn on) and without a `clip-path`: the original Figma exports declared a 15×15 / 11×11 viewBox with a matching clip, which cropped the magnifier into an arc that looked like a stuck loading spinner and the chevron into a dot.
 
