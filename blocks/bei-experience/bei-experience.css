@@ -1,0 +1,8 @@
+.bei-experience {
+  display: block;
+  width: 100%;
+}
+
+body.bei-locked {
+  overflow: hidden;
+}
