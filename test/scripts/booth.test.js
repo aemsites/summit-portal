@@ -705,7 +705,7 @@ describe('booth runtime boundary', () => {
     expect(root.querySelector('.brand-icon').alt).to.equal('Adobe');
     expect(root.getElementById('welcome-heading').textContent).to.equal('See where your brand appears in AI search.');
     expect(root.querySelector('.hero-bottom')).to.equal(null);
-    expect(root.querySelector('.welcome-entry .lead').textContent).to.equal('Open your personalized Brand Experiences Intelligence Report.');
+    expect(root.querySelector('.welcome-entry .lead').textContent).to.equal('Open your personalized Brand Experiences Intelligence (BEI) Report.');
     expect(root.querySelector('[data-panel="welcome"]').textContent).not.to.include('AI search advantage');
     expect(root.querySelector('label[for="registration-email"]').textContent).to.equal('Registration email: use the same address you used for this event.');
     expect(root.getElementById('email-help')).to.equal(null);

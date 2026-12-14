@@ -1,5 +1,9 @@
 /** Generic report labels that the generated date replaces; stored reports keep the old name. */
-const REPORT_LABELS = ['Digital Opportunity Report', 'Adobe Brand Experiences Intelligence Report'];
+const REPORT_LABELS = [
+  'Digital Opportunity Report',
+  'Adobe Brand Experiences Intelligence Report',
+  'Brand Experiences Intelligence (BEI) Report',
+];
 
 /** The Worker supplies this only for report documents with a real Last-Modified date. */
 function reportGeneratedDate() {

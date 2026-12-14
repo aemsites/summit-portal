@@ -1,26 +1,27 @@
 /* global HTMLRewriter */
 
 /**
- * Display-time renaming of the old Digital Insights names (8 Dec 2026 rebrand
- * to Brand Experiences Intelligence). Reports published before the switch keep
- * their stored pages, sheets and PDFs; this rewrites what the portal returns.
+ * Display-time renaming of the old report names. Since the rebrand (decided
+ * 8 Dec 2026, revised 14 Dec 2026) the customer-facing report is the
+ * "Brand Experiences Intelligence (BEI) Report"; Digital Insights stays the
+ * brand and hub name. Reports published before the switch keep their stored
+ * pages, sheets and PDFs; this rewrites what the portal returns.
  *
  * Rules (digital-insights-hub docs/brand/2026-12-08-bei-rebrand-inventory.md):
  * - Ordered mapping, first match wins, Title Case and UPPER CASE phrases only.
  * - Never rewritten: "Adobe Brand Visibility" (product), "Brand Visibility"
- *   on its own, "Adobe Digital Insights" (research organization), and any URL,
- *   class name, data-* attribute or JSON key.
+ *   on its own, "Digital Insights" in any form (brand, hub, team, the Adobe
+ *   Digital Insights research organization), and any URL, class name, data-*
+ *   attribute or JSON key.
  * - HTML: only text nodes (outside script/style/textarea) and the title, alt,
  *   aria-label and meta content attributes.
  * - Stored PDFs are never rewritten; they get the new download name only.
  */
 
-const REPORT = ['Adobe', 'Brand', 'Experiences', 'Intelligence', 'Report'];
-const TOOL = ['Brand', 'Experiences', 'Intelligence'];
+const REPORT_NAME = 'Brand Experiences Intelligence (BEI) Report';
 
 // Words may be separated by spaces, no-break spaces or the raw &nbsp; entity.
 const SEP = '(?:[\\s\\u00a0]|&nbsp;|&#160;|&#xa0;)+';
-const ADOBE_BEFORE = `(?<!(?:Adobe|ADOBE)${SEP})`;
 
 /**
  * Builds the Title Case and UPPER CASE alternatives of a phrase; mixed forms
@@ -37,26 +38,24 @@ function phrase(words) {
 const REPORTS = ['Reports', 'Report'];
 const REPORTS_OR_ASSESSMENTS = [...REPORTS, 'Assessments', 'Assessment'];
 
-export const RENAME_RULES = [
-  { old: phrase(['Adobe', 'Brand', 'Visibility', REPORTS_OR_ASSESSMENTS]), new: REPORT },
-  { old: phrase(['Brand', 'Visibility', REPORTS_OR_ASSESSMENTS]), new: REPORT },
-  { old: phrase(['Adobe', 'Digital', 'Opportunity', REPORTS]), new: REPORT },
-  { old: phrase(['Digital', 'Opportunity', REPORTS]), new: REPORT },
-  { old: phrase(['Digital', 'Insights', 'Hub']), new: TOOL },
-  { old: `${ADOBE_BEFORE}${phrase(['Digital', 'Insights', REPORTS])}`, new: [...TOOL, 'Report'] },
-  { old: `${ADOBE_BEFORE}${phrase(['Digital', 'Insights', ['team', 'Team']])}`, new: [...TOOL, 'team'] },
+/** Old names in mapping order; every one becomes the report name. */
+export const LEGACY_REPORT_NAMES = [
+  phrase(['Adobe', 'Brand', 'Visibility', REPORTS_OR_ASSESSMENTS]),
+  phrase(['Brand', 'Visibility', REPORTS_OR_ASSESSMENTS]),
+  phrase(['Adobe', 'Digital', 'Opportunity', REPORTS]),
+  phrase(['Digital', 'Opportunity', REPORTS]),
 ];
 
-const LEGACY = new RegExp(`\\b(?:${RENAME_RULES.map((rule) => `(${rule.old})`).join('|')})\\b`, 'g');
+// An "an" before a name that loses its "Adobe" prefix becomes "a".
+const LEGACY = new RegExp(`\\b(?:(an|An|AN)(${SEP}))?(${LEGACY_REPORT_NAMES.join('|')})\\b`, 'g');
 const URL_LIKE = /^(?:[a-z][a-z0-9+.-]*:|\/|\.\.?\/|#)/i;
 
-function replacement(match, rule) {
-  const words = [...rule.new];
-  const last = words.length - 1;
-  if (words[last] === 'Report' && /s$/i.test(match)) words[last] = 'Reports';
-  if (words[last] === 'team' && match.endsWith('Team')) words[last] = 'Team';
-  const text = words.join(' ');
-  return match === match.toUpperCase() ? text.toUpperCase() : text;
+function replacement(match, article, separator, name) {
+  let text = /s$/i.test(name) ? `${REPORT_NAME}s` : REPORT_NAME;
+  if (name === name.toUpperCase()) text = text.toUpperCase();
+  if (!article) return text;
+  const lead = /^adobe/i.test(name) ? { an: 'a', An: 'A', AN: 'A' }[article] : article;
+  return `${lead}${separator}${text}`;
 }
 
 /** Applies the ordered mapping to one string; unchanged text is returned as is. */
@@ -64,10 +63,7 @@ export function renameLegacyNames(text) {
   if (typeof text !== 'string' || !text) return text;
   LEGACY.lastIndex = 0;
   if (!LEGACY.test(text)) return text;
-  return text.replace(LEGACY, (match, ...groups) => {
-    const index = groups.findIndex((group, i) => i < RENAME_RULES.length && group !== undefined);
-    return replacement(match, RENAME_RULES[index]);
-  });
+  return text.replace(LEGACY, replacement);
 }
 
 const renameValue = (value) => (URL_LIKE.test(value.trim()) ? value : renameLegacyNames(value));

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { Miniflare } from 'miniflare';
 import { renameLegacyNames, renameJsonValues, reportPdfDownloadName, renameLegacyResponse } from '../src/bei-rename.js';
 
-const REPORT = 'Adobe Brand Experiences Intelligence Report';
+const REPORT = 'Brand Experiences Intelligence (BEI) Report';
 const ON = { BEI_RENAME_LEGACY_NAMES: 'true' };
 
 describe('BEI display-time mapping', () => {
@@ -29,15 +29,11 @@ describe('BEI display-time mapping', () => {
     ['All Digital Opportunity Reports.', `All ${REPORT}s.`],
     ['Digital\u00a0Opportunity Report', REPORT],
     ['Digital&nbsp;Opportunity\nReport', REPORT],
-    // 5. Digital Insights Hub
-    ['Request in Digital Insights Hub', 'Request in Brand Experiences Intelligence'],
-    ['DIGITAL INSIGHTS HUB', 'BRAND EXPERIENCES INTELLIGENCE'],
-    // 6. Digital Insights Report / team, not after "Adobe"
-    ['Your Digital Insights Report', 'Your Brand Experiences Intelligence Report'],
-    ['Digital Insights Reports', 'Brand Experiences Intelligence Reports'],
-    ['someone on the Digital Insights team.', 'someone on the Brand Experiences Intelligence team.'],
-    ['The Digital Insights Team', 'The Brand Experiences Intelligence Team'],
-    ['DIGITAL INSIGHTS TEAM', 'BRAND EXPERIENCES INTELLIGENCE TEAM'],
+    // Dropping "Adobe" keeps the article right
+    ['Read an Adobe Digital Opportunity Report', `Read a ${REPORT}`],
+    ['An Adobe Brand Visibility Assessment', `A ${REPORT}`],
+    ['AN ADOBE DIGITAL OPPORTUNITY REPORT', `A ${REPORT.toUpperCase()}`],
+    ['Can Adobe Digital Opportunity Reports help', `Can ${REPORT}s help`],
   ])('renames %j', (old, renamed) => {
     expect(renameLegacyNames(old)).toBe(renamed);
   });
@@ -53,6 +49,12 @@ describe('BEI display-time mapping', () => {
     'Adobe Digital Insights team',
     'ADOBE DIGITAL INSIGHTS REPORT',
     'Digital Insights',
+    'Request in Digital Insights Hub',
+    'DIGITAL INSIGHTS HUB',
+    'Your Digital Insights Report',
+    'Digital Insights Reports',
+    'someone on the Digital Insights team.',
+    'DIGITAL INSIGHTS TEAM',
     'Digital Opportunity',
     'Your biggest digital opportunity report card',
     'Open your personalized brand visibility report.',
@@ -60,14 +62,17 @@ describe('BEI display-time mapping', () => {
     'Digital Opportunity Reporting',
     'Adobe Brand Intelligence',
     'Brand Experiences Intelligence',
+    'Adobe Brand Experiences Intelligence Report',
     REPORT,
+    `${REPORT}s`,
+    REPORT.toUpperCase(),
   ])('keeps %j', (text) => {
     expect(renameLegacyNames(text)).toBe(text);
   });
 
   it('renames every phrase in one string and leaves protected names between them', () => {
     expect(renameLegacyNames('Digital Opportunity Report: Adobe Brand Visibility and Adobe Digital Insights data, from the Digital Insights Hub'))
-      .toBe(`${REPORT}: Adobe Brand Visibility and Adobe Digital Insights data, from the Brand Experiences Intelligence`);
+      .toBe(`${REPORT}: Adobe Brand Visibility and Adobe Digital Insights data, from the Digital Insights Hub`);
   });
 
   it('renames JSON string values but never keys or URLs', () => {
@@ -199,7 +204,7 @@ export default {
     expect(html).toContain(`Your ${REPORT} &lt;draft&gt; cites the Adobe Digital Insights Quarterly AI traffic report.`);
     expect(html).toContain('<p>Adobe Brand Visibility shows where your brand appears. <strong>Brand Visibility</strong></p>');
     expect(html).toContain(`<img src="/img/Digital Opportunity Report.png" alt="${REPORT} cover">`);
-    expect(html).toContain(`<a href="/accounts/Digital Opportunity Report" title="Open the ${REPORT}" aria-label="Brand Experiences Intelligence" data-name="Digital Opportunity Report" class="Digital-Opportunity-Report">Brand Experiences Intelligence</a>`);
+    expect(html).toContain(`<a href="/accounts/Digital Opportunity Report" title="Open the ${REPORT}" aria-label="Digital Insights Hub" data-name="Digital Opportunity Report" class="Digital-Opportunity-Report">Digital Insights Hub</a>`);
     expect(html).toContain('<script>window.name = "Digital Opportunity Report";</script>');
     expect(html).toContain('<style>/* Digital Opportunity Report */</style>');
     expect(html).toContain('<textarea>Digital Opportunity Report</textarea>');
@@ -209,7 +214,7 @@ export default {
     const filler = 'x'.repeat(64 * 1024);
     const long = `<p>${filler} Digital Opportunity Report ${filler}</p>`;
     expect(await rewrite(long)).toBe(`<p>${filler} ${REPORT} ${filler}</p>`);
-    const plain = '<!DOCTYPE html><html><head><title>Acme &amp; Co</title></head><body><p a="1" b=\'2\'>Brand Visibility &nbsp; Adobe Digital Insights</p></body></html>';
+    const plain = '<!DOCTYPE html><html><head><title>Acme &amp; Co</title></head><body><p a="1" b=\'2\'>Brand Visibility &nbsp; Adobe Digital Insights, Digital Insights Hub, Brand Experiences Intelligence (BEI) Report</p></body></html>';
     expect(await rewrite(plain)).toBe(plain);
   });
 });

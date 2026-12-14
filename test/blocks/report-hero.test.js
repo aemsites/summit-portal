@@ -150,7 +150,11 @@ describe('report-hero generated date', () => {
   beforeEach(() => { document.body.innerHTML = ''; });
   afterEach(() => meta?.remove());
 
-  ['Digital Opportunity Report', 'Adobe Brand Experiences Intelligence Report'].forEach((label) => {
+  [
+    'Digital Opportunity Report',
+    'Adobe Brand Experiences Intelligence Report',
+    'Brand Experiences Intelligence (BEI) Report',
+  ].forEach((label) => {
     it(`replaces the "${label}" label under the website with the report date`, () => {
       meta = document.createElement('meta');
       meta.name = 'report-last-updated';
