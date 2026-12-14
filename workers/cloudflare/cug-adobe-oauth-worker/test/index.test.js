@@ -901,7 +901,7 @@ describe('index (request routing)', () => {
 
       vi.stubGlobal('fetch', origin(sheet, 'application/json'));
       const renamed = await worker.fetch(new Request('https://mysite.com/data/reports.json'), on);
-      expect(await renamed.json()).toEqual({ data: [{ Title: 'Brand Experiences Intelligence (BEI) Report', Path: '/a/' }] });
+      expect(await renamed.json()).toEqual({ data: [{ Title: 'Brand Experiences Intelligence Report', Path: '/a/' }] });
       const kept = await worker.fetch(new Request('https://mysite.com/data/reports.json'), env);
       expect(await kept.text()).toBe(sheet);
 

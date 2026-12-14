@@ -154,6 +154,7 @@ describe('report-hero generated date', () => {
     'Digital Opportunity Report',
     'Adobe Brand Experiences Intelligence Report',
     'Brand Experiences Intelligence (BEI) Report',
+    'Brand Experiences Intelligence Report',
   ].forEach((label) => {
     it(`replaces the "${label}" label under the website with the report date`, () => {
       meta = document.createElement('meta');

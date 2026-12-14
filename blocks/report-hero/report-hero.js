@@ -3,6 +3,7 @@ const REPORT_LABELS = [
   'Digital Opportunity Report',
   'Adobe Brand Experiences Intelligence Report',
   'Brand Experiences Intelligence (BEI) Report',
+  'Brand Experiences Intelligence Report',
 ];
 
 /** The Worker supplies this only for report documents with a real Last-Modified date. */

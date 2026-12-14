@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { Miniflare } from 'miniflare';
 import { renameLegacyNames, renameJsonValues, reportPdfDownloadName, renameLegacyResponse } from '../src/bei-rename.js';
 
-const REPORT = 'Brand Experiences Intelligence (BEI) Report';
+const REPORT = 'Brand Experiences Intelligence Report';
 const ON = { BEI_RENAME_LEGACY_NAMES: 'true' };
 
 describe('BEI display-time mapping', () => {
@@ -63,6 +63,7 @@ describe('BEI display-time mapping', () => {
     'Adobe Brand Intelligence',
     'Brand Experiences Intelligence',
     'Adobe Brand Experiences Intelligence Report',
+    'Brand Experiences Intelligence (BEI) Report',
     REPORT,
     `${REPORT}s`,
     REPORT.toUpperCase(),
@@ -214,7 +215,7 @@ export default {
     const filler = 'x'.repeat(64 * 1024);
     const long = `<p>${filler} Digital Opportunity Report ${filler}</p>`;
     expect(await rewrite(long)).toBe(`<p>${filler} ${REPORT} ${filler}</p>`);
-    const plain = '<!DOCTYPE html><html><head><title>Acme &amp; Co</title></head><body><p a="1" b=\'2\'>Brand Visibility &nbsp; Adobe Digital Insights, Digital Insights Hub, Brand Experiences Intelligence (BEI) Report</p></body></html>';
+    const plain = '<!DOCTYPE html><html><head><title>Acme &amp; Co</title></head><body><p a="1" b=\'2\'>Brand Visibility &nbsp; Adobe Digital Insights, Digital Insights Hub, Brand Experiences Intelligence Report</p></body></html>';
     expect(await rewrite(plain)).toBe(plain);
   });
 });

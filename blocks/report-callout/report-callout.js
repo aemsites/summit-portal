@@ -36,7 +36,7 @@ const BV_CTA_EMAILS = {
   semrush: 'CannesVilla@Semrush.com',
 };
 /** Shared subject line on every BV "Let's talk" mailto. */
-const BV_CTA_SUBJECT = 'Brand%20Experiences%20Intelligence%20%28BEI%29%20Report';
+const BV_CTA_SUBJECT = 'Brand%20Experiences%20Intelligence%20Report';
 
 /**
  * Read the report owner (`bv-cta-source`) for the current page.

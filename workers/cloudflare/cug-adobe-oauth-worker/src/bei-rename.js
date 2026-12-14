@@ -3,7 +3,7 @@
 /**
  * Display-time renaming of the old report names. Since the rebrand (decided
  * 8 Dec 2026, revised 14 Dec 2026) the customer-facing report is the
- * "Brand Experiences Intelligence (BEI) Report"; Digital Insights stays the
+ * "Brand Experiences Intelligence Report"; Digital Insights stays the
  * brand and hub name. Reports published before the switch keep their stored
  * pages, sheets and PDFs; this rewrites what the portal returns.
  *
@@ -18,7 +18,7 @@
  * - Stored PDFs are never rewritten; they get the new download name only.
  */
 
-const REPORT_NAME = 'Brand Experiences Intelligence (BEI) Report';
+const REPORT_NAME = 'Brand Experiences Intelligence Report';
 
 // Words may be separated by spaces, no-break spaces or the raw &nbsp; entity.
 const SEP = '(?:[\\s\\u00a0]|&nbsp;|&#160;|&#xa0;)+';

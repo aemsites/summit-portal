@@ -186,12 +186,12 @@ export async function composeDashboard(main, pathname = window.location.pathname
   [...playbooks, ...coverage].forEach((block) => block.remove());
   const booth = [...main.querySelectorAll('.booth-guide-banner')];
   const tools = [...main.querySelectorAll('.dashboard-tools')];
-  const title = main.querySelector('h1') || node('h1', '', 'Brand Experiences Intelligence (BEI) Reports');
+  const title = main.querySelector('h1') || node('h1', '', 'Brand Experiences Intelligence Reports');
   const intro = title.closest('.default-content');
   const demoIntro = [...main.querySelectorAll('a[href]')]
     .find((link) => sameDestination(link, '/customers/0-9/000-demo/'))?.closest('.default-content');
   if (/^select a customer$/i.test(title.textContent.trim())) {
-    title.textContent = 'Brand Experiences Intelligence (BEI) Reports';
+    title.textContent = 'Brand Experiences Intelligence Reports';
   }
 
   const shell = node('section', 'dashboard-shell');
@@ -226,7 +226,7 @@ export async function composeDashboard(main, pathname = window.location.pathname
     {
       id: 'dashboard-help',
       title: 'Questions & help',
-      copy: 'Ask about the platform, Digital Insights or Brand Experiences Intelligence (BEI) Reports in our Adobe Slack channel.',
+      copy: 'Ask about the platform, Digital Insights or Brand Experiences Intelligence Reports in our Adobe Slack channel.',
       links: [[SLACK_URL, 'Ask in #digital-insights']],
     },
     {
