@@ -162,7 +162,7 @@ describe('dashboard layout', () => {
       'without Adobe sign-in', 'portal access',
     ].forEach((text) => expect(main.textContent).to.include(text));
     expect(main.querySelectorAll('h1')).to.have.lengthOf(1);
-    expect(main.querySelector('h1').textContent).to.equal('Digital Opportunity Reports');
+    expect(main.querySelector('h1').textContent).to.equal('Brand Experiences Intelligence Reports');
     expect(main.querySelectorAll('.dashboard-resource-card')).to.have.lengthOf(4);
     expect(main.querySelector('.dashboard-jump').getAttribute('href')).to.equal('#dashboard-resources');
   });
@@ -200,7 +200,7 @@ describe('dashboard layout', () => {
     const card = link.closest('.dashboard-resource-card');
     expect(resources.querySelector('.dashboard-resource-card') === card).to.equal(true);
     expect(card.querySelector('h3').textContent).to.equal('Questions & help');
-    ['platform', 'Digital Insights', 'Digital Opportunity reports', 'Slack']
+    ['platform', 'Digital Insights', 'Brand Experiences Intelligence Reports', 'Slack']
       .forEach((text) => expect(card.textContent).to.include(text));
     link.focus();
     expect(document.activeElement === link).to.equal(true);

@@ -1,4 +1,4 @@
-const defaultHeading = 'Amplify your brand visibility';
+const defaultHeading = 'Amplify your brand experiences';
 const CAMPAIGN_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 export function readBoothCampaign(search) {

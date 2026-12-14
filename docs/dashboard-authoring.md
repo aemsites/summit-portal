@@ -30,7 +30,7 @@ when loading finishes; empty and unavailable states keep their compact layout.
 
 The first resource card, **Questions & help**, links directly to
 [#digital-insights on Adobe Slack](https://adobe.enterprise.slack.com/archives/C0ABMNDLXC5)
-for questions about the platform, Digital Insights and Digital Opportunity reports.
+for questions about the platform, Digital Insights and Brand Experiences Intelligence Reports.
 It stays visible without opening a guidance dialog. On mobile, use the
 **Resources & guidance** jump link to reach it below the reports. This destination
 is included in the dashboard code; no new DA callout or publication is required.
@@ -49,7 +49,7 @@ publish or overwrite the authored page.
 
 | Authored content | Suggested wording |
 |---|---|
-| Main heading | Digital Opportunity Reports |
+| Main heading | Brand Experiences Intelligence Reports |
 | Introduction | Find a company, open a report, or share a magic link. |
 | Customer-request heading | Customer report requests |
 | Customer-request body | Customers can request without Adobe sign-in. Review their request, generate the report in Digital Insights Hub, then return here to send a magic link. |
