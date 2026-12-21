@@ -26,7 +26,8 @@ async function loadSidekick() {
     import('./utils/account-resources.js').then(({ default: mount }) => mount());
   }
 
-  if (document.querySelector('.report-hero.insight')) {
+  // Report pages: today's report-* page or the Brand Experiences page (bei-* blocks).
+  if (document.querySelector('.report-hero.insight, .bei-hero')) {
     import('./utils/insights-feedback.js').then(({ default: mount }) => mount());
     if (!document.querySelector('[data-booth-expires-at]')) {
       import('./utils/insights-tracking.js').then(({ default: mount }) => mount());
