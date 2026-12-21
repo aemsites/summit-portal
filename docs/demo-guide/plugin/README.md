@@ -8,9 +8,9 @@ The current content comes from **Amplify your brand visibility activation guide 
 
 Removed the shared staff credentials and fixed booth URLs. Section 1 now sends staff to the event's [Digital Insights Hub campaign](https://digital-insights.corp.adobe.com/insights-campaigns) for its booth link and staff sign-in, because the campaign's booth link attributes all booth activity to that event. The guide also covers **Browse Industry Reports**, report dates on the picker, the embedded **Request your Digital Opportunity Report** form and its confirmation (new screenshots 14 and 15, refreshed 02 and 03). The published `/adobe/booth-guide` KV content and this redacted copy were updated together; screenshots were re-uploaded under the new content version, with the pointer published last.
 
-## December 21 update (content version `2026-12-21-v7-screenshots`)
+## December 21 update (content version `2026-12-21-v6-report-name`)
 
-The report is now the **Brand Experiences Intelligence Report** and the activation is **Amplify your brand experiences**. Digital Insights Hub and Adobe Brand Visibility keep their names. Screenshots 02, 03, 04, 12, 13, 14 and 15 were retaken on the live booth with the same framing; 12 keeps the protected-preview mask, and 04's header now shows the report date instead of a report label. Screenshot 13 is the current report-ready email template (`expdev_actnow_magiclink`). File names and identifiers are unchanged.
+The report is now the **Brand Experiences Intelligence Report** and the activation is **Amplify your brand experiences**. Digital Insights Hub and Adobe Brand Visibility keep their names. Only the guide text changed: the screenshots still show the previous wording and will be retaken once the new report design is released. File names and identifiers are unchanged.
 
 ## Platform page (review approved; PR and rollout pending)
 

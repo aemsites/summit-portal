@@ -107,7 +107,7 @@ describe('staff companion route matching', () => {
     expect(response.ok).to.equal(true);
     const guide = await response.json();
     expect(guide.redacted).to.equal(true);
-    expect(guide.contentVersion).to.equal('2026-12-21-v7-screenshots');
+    expect(guide.contentVersion).to.equal('2026-12-21-v6-report-name');
     expect(guide.title).to.equal('Amplify your brand experiences');
     expect(guide.sourceDocument).to.equal('Amplify your brand visibility activation guide (4).docx');
     expect(guide.sections.find((section) => section.id === '2-open-the-right-company-report').searchText)

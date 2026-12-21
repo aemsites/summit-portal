@@ -108,7 +108,7 @@ The report's control bar also says **Example report** and **Not a report for you
 
 **Do:** Confirm the company and website at the top of the report. Read any date and market shown before discussing the results.
 
-![Complete Frescopa report header, including company name, website and report generation date](screenshots/04-report-overview.png)
+![Complete Frescopa report header, including company name, website and Brand Experiences Intelligence Report label](screenshots/04-report-overview.png)
 
 *Figure 4. Frescopa is the illustrative company used throughout this guide.*
 
