@@ -27,7 +27,7 @@ export default async function decorate(block) {
   }
   const kicker = `${esc(report)}${date ? ` · <span class="nw">${esc(date)}</span>` : ''}`;
   const action = download
-    ? `<div class="hv-actions"><a class="bx-btn bx-btn-light hv-btn-lg rd-cta-btn" href="${esc(download.href)}" download>${ICONS.download}<span>Download full report <em>(PDF)</em></span></a></div>`
+    ? `<div class="hv-actions"><a class="bx-btn bx-btn-light hv-btn-lg rd-cta-btn" href="${esc(download.href)}" download data-offer="report">${ICONS.download}<span>Download full report <em>(PDF)</em></span></a></div>`
     : '';
 
   block.classList.add('hv-red');

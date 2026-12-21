@@ -35,8 +35,8 @@ export default async function decorate(block) {
   const [hasTeaser, hasPreview] = await Promise.all([exists(teaser?.href), exists(preview?.href)]);
 
   const buttons = [];
-  if (hasTeaser) buttons.push(`<a class="bx-btn bx-btn-dark rd-cta-btn" href="${esc(teaser.href)}" download>${ICONS.download}<span>Download teaser <em>(PDF)</em></span></a>`);
-  if (report) buttons.push(`<a class="bx-btn ${hasTeaser ? 'bx-btn-ghost' : 'bx-btn-dark'} rd-cta-btn" href="${esc(report.href)}" download>${ICONS.download}<span>Full report <em>(PDF)</em></span></a>`);
+  if (hasTeaser) buttons.push(`<a class="bx-btn bx-btn-dark rd-cta-btn" href="${esc(teaser.href)}" download data-offer="teaser">${ICONS.download}<span>Download teaser <em>(PDF)</em></span></a>`);
+  if (report) buttons.push(`<a class="bx-btn ${hasTeaser ? 'bx-btn-ghost' : 'bx-btn-dark'} rd-cta-btn" href="${esc(report.href)}" download data-offer="report">${ICONS.download}<span>Full report <em>(PDF)</em></span></a>`);
   const section = block.closest('.section');
   if (!buttons.length && !hasPreview) {
     section?.remove();

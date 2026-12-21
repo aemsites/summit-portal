@@ -86,9 +86,27 @@ function drawer(main, cards, panels) {
   });
 }
 
+const TEASER_NOTE = 'The one-page summary (PDF) is in your emailed report.';
+
+/**
+ * The booth bar's note promises the PDFs the emailed page offers: the teaser only on a teaser-only
+ * page, nothing while the page offers no PDF.
+ */
+export function syncBoothNote() {
+  const note = document.querySelector('#booth-return .booth-download-note');
+  if (!note) return;
+  note.dataset.bxText ??= note.textContent;
+  const main = document.querySelector('main');
+  const report = main?.querySelector('[data-offer="report"]');
+  const teaser = main?.querySelector('[data-offer="teaser"]');
+  note.textContent = report || !teaser ? note.dataset.bxText : TEASER_NOTE;
+  note.style.display = report || teaser ? '' : 'none';
+}
+
 export function layout(state) {
   const main = document.querySelector('main');
   if (!main) return;
+  syncBoothNote();
   document.body.classList.add('bx');
   main.classList.add('bx-page');
 
@@ -329,8 +347,12 @@ function wireLightbox(main) {
 /** Booth: the portal's booth session (scripts/booth-report.js) owns its controls. */
 function wireBooth() {
   const root = document.documentElement;
-  const sync = () => document.body.classList.toggle('sl-booth', root.classList.contains('booth-report-active'));
+  const sync = () => {
+    document.body.classList.toggle('sl-booth', root.classList.contains('booth-report-active'));
+    syncBoothNote();
+  };
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(syncBoothNote).observe(document.body, { childList: true });
   sync();
 }
 

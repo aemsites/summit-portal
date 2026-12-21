@@ -1,6 +1,7 @@
 import { expect } from '@esm-bundle/chai';
 import decorateHero from '../../blocks/bei-hero/bei-hero.js';
 import decorateTakeaway from '../../blocks/bei-takeaway/bei-takeaway.js';
+import { syncBoothNote } from '../../scripts/bei/bei-page.js';
 
 /** A DA block table in its own section, as the page's markup arrives from DIH. */
 function block(name, rows) {
@@ -60,5 +61,41 @@ describe('bei blocks: downloads', () => {
     const buttons = [...ready.querySelectorAll('.bx-teaser-actions a')].map((a) => a.textContent.trim());
     expect(buttons).to.deep.equal(['Download teaser (PDF)']);
     expect(ready.querySelector('.bx-teaser-preview img').getAttribute('src')).to.equal(PREVIEW);
+  });
+});
+
+describe('bei page: booth download note', () => {
+  const BOOTH_NOTE = 'PDFs are available in your emailed report.';
+
+  function boothNote() {
+    return document.querySelector('#booth-return .booth-download-note');
+  }
+
+  beforeEach(() => {
+    document.body.innerHTML = `<main></main><div id="booth-return"><small class="booth-download-note">${BOOTH_NOTE}</small></div>`;
+  });
+
+  it('keeps the portal note while the page offers the full report', () => {
+    document.querySelector('main').innerHTML = '<a data-offer="teaser" href="/t.pdf">Teaser</a><a data-offer="report" href="/r.pdf">Full report</a>';
+    syncBoothNote();
+    expect(boothNote().textContent).to.equal(BOOTH_NOTE);
+    expect(boothNote().style.display).to.equal('');
+  });
+
+  it('promises only the one-page summary on a teaser-only page', () => {
+    document.querySelector('main').innerHTML = '<a data-offer="teaser" href="/t.pdf">Teaser</a>';
+    syncBoothNote();
+    expect(boothNote().textContent).to.equal('The one-page summary (PDF) is in your emailed report.');
+    expect(boothNote().style.display).to.equal('');
+  });
+
+  it('hides the note while the page offers no PDF, and restores it when one appears', () => {
+    syncBoothNote();
+    expect(boothNote().style.display).to.equal('none');
+
+    document.querySelector('main').innerHTML = '<a data-offer="report" href="/r.pdf">Full report</a>';
+    syncBoothNote();
+    expect(boothNote().textContent).to.equal(BOOTH_NOTE);
+    expect(boothNote().style.display).to.equal('');
   });
 });
