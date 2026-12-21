@@ -1,9 +1,9 @@
-# Amplify your brand visibility
+# Amplify your brand experiences
 ## Staff demo and conversation guide
 
 > CONFIDENTIAL | Internal staff use only. The restricted staff Word copy contains a shared activation login. Do not give it to visitors, display the credentials, or post it publicly.
 
-Use the **Digital Opportunity Report** to discuss AI visibility, SEO and website performance, then choose a useful next step with the visitor.
+Use the **Brand Experiences Intelligence Report** to discuss AI visibility, SEO and website performance, then choose a useful next step with the visitor.
 
 This is a guided report conversation. You do not need to tour every section, and the booth does not change the customer's website.
 
@@ -108,7 +108,7 @@ The report's control bar also says **Example report** and **Not a report for you
 
 **Do:** Confirm the company and website at the top of the report. Read any date and market shown before discussing the results.
 
-![Complete Frescopa report header, including company name, website and Digital Opportunity Report label](screenshots/04-report-overview.png)
+![Complete Frescopa report header, including company name, website and report generation date](screenshots/04-report-overview.png)
 
 *Figure 4. Frescopa is the illustrative company used throughout this guide.*
 

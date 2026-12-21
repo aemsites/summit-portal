@@ -107,7 +107,8 @@ describe('staff companion route matching', () => {
     expect(response.ok).to.equal(true);
     const guide = await response.json();
     expect(guide.redacted).to.equal(true);
-    expect(guide.contentVersion).to.equal('2026-11-26-v5-requests');
+    expect(guide.contentVersion).to.equal('2026-12-21-v7-screenshots');
+    expect(guide.title).to.equal('Amplify your brand experiences');
     expect(guide.sourceDocument).to.equal('Amplify your brand visibility activation guide (4).docx');
     expect(guide.sections.find((section) => section.id === '2-open-the-right-company-report').searchText)
       .to.include('new website, limited traffic')
@@ -123,9 +124,10 @@ describe('staff companion route matching', () => {
       '{{SETUP_TEST_EMAIL}}', 'https://digital-insights.corp.adobe.com/insights-campaigns',
       'Browse Industry Reports', 'Request my report',
       'What Adobe Brand Visibility helps you understand', 'Google PageSpeed Insights',
-      '13. Statements to avoid', 'Objection handling: value and next steps', '30 days',
-      'Click button to clear the screen', 'José Correia',
+      '13. Statements to avoid', 'Objection handling: value and next steps', '90 days',
+      'Click button to clear the screen', 'José Correia', 'Brand Experiences Intelligence Report',
     ].forEach((phrase) => expect(text).to.include(phrase));
+    expect(text).not.to.include('Digital Opportunity');
     expect(text).not.to.include('Semrush');
     expect(text).not.to.include('LLMO');
     expect(text).not.to.include('No email test is required on site');
