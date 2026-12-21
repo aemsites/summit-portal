@@ -701,11 +701,11 @@ describe('booth runtime boundary', () => {
 
   it('retains approved copy, accessible attribution and accurate business-email lookup without review chrome', async () => {
     const root = await productionFixture();
-    expect(root.querySelector('.brand span').textContent).to.equal('Amplify your brand visibility');
+    expect(root.querySelector('.brand span').textContent).to.equal('Amplify your brand experiences');
     expect(root.querySelector('.brand-icon').alt).to.equal('Adobe');
     expect(root.getElementById('welcome-heading').textContent).to.equal('See where your brand appears in AI search.');
     expect(root.querySelector('.hero-bottom')).to.equal(null);
-    expect(root.querySelector('.welcome-entry .lead').textContent).to.equal('Open your personalized brand visibility report.');
+    expect(root.querySelector('.welcome-entry .lead').textContent).to.equal('Open your personalized Brand Experiences Intelligence Report.');
     expect(root.querySelector('[data-panel="welcome"]').textContent).not.to.include('AI search advantage');
     expect(root.querySelector('label[for="registration-email"]').textContent).to.equal('Registration email: use the same address you used for this event.');
     expect(root.getElementById('email-help')).to.equal(null);
@@ -753,7 +753,7 @@ describe('booth runtime boundary', () => {
   it('keeps Finish reset-only and never infers contact opt-in from Email my report', async () => {
     const root = await productionFixture();
     const previousUrl = window.location.href;
-    window.history.replaceState(null, '', '/booth?step=finish&heading=Amplify+your+brand+visibility&brand=semrush');
+    window.history.replaceState(null, '', '/booth?step=finish&heading=Amplify+your+brand+experiences&brand=semrush');
     const clock = sandbox.useFakeTimers();
     const fetchStub = sandbox.stub(window, 'fetch');
     fetchStub.onFirstCall().resolves({
@@ -772,7 +772,7 @@ describe('booth runtime boundary', () => {
       await clock.tickAsync(0);
       const finish = root.querySelector('[data-panel="finish"]');
       expect(finish.hidden).to.equal(false);
-      expect(root.querySelector('.brand span').textContent).to.equal('Amplify your brand visibility');
+      expect(root.querySelector('.brand span').textContent).to.equal('Amplify your brand experiences');
       expect(root.getElementById('stage').dataset.brand).to.equal('semrush');
       expect(finish.querySelector('.finish-intro')).to.equal(null);
       expect(root.getElementById(finish.getAttribute('aria-labelledby')).textContent).to.equal('Email your report');
@@ -797,7 +797,7 @@ describe('booth runtime boundary', () => {
       await clock.tickAsync(0);
       expect(fetchStub.getCall(3).args[0]).to.equal('/auth/booth/reset');
       expect(root.querySelector('[data-panel="welcome"]').hidden).to.equal(false);
-      expect(window.location.pathname + window.location.search).to.equal('/booth?heading=Amplify+your+brand+visibility&brand=semrush');
+      expect(window.location.pathname + window.location.search).to.equal('/booth?heading=Amplify+your+brand+experiences&brand=semrush');
       expect(fetchStub.callCount).to.equal(4);
       expect(root.getElementById('report-preview').textContent).to.equal('');
     } finally {
