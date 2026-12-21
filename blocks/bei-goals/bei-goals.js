@@ -48,7 +48,7 @@ export default async function decorate(block) {
     const chips = f.tags.map((tag) => `<span class="bx-g${tag.main ? '' : ' is-sub'}" data-goal="${tag.code.toLowerCase()}" title="${esc(goalTitle(tag.code))}">${esc(tag.code)}</span>`).join('');
     const ids = f.tags.map((tag) => tag.code.toLowerCase()).join(' ');
     const caption = f.caption ? ` title="${esc(`${f.number} ${f.caption}`)}"` : '';
-    return `<li data-hl="${ids}"><a class="he-s" href="#${aud.id}" style="--c:${aud.color}"${caption}><span class="he-top"><span class="gs-aud"><i></i>${esc(aud.short)}</span><span class="he-g">${chips}</span></span><b class="he-n">${esc(f.number)}</b><span class="he-f">${f.line}</span></a></li>`;
+    return `<li data-hl="${ids}"><a class="he-s" href="#${aud.id}" style="--c:${aud.color}"${caption}><span class="he-top"><span class="gs-aud"><i></i>${esc(aud.short)}</span><span class="he-g">${chips}</span></span><b class="he-n${/[a-z]{3,}/i.test(f.number) ? ' is-text' : ''}">${esc(f.number)}</b><span class="he-f">${f.line}</span></a></li>`;
   }).join('');
 
   const title = text(rows, 'title');

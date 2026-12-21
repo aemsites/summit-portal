@@ -3493,6 +3493,18 @@ details[open] > summary .lt-chev {
   font-weight: 700;
 }
 
+/* Labels at either end of the track align inward, so they stay inside the card on narrow screens. */
+.cb-rk-m.is-start em {
+  left: -4px;
+  transform: none;
+}
+
+.cb-rk-m.is-end em {
+  right: -4px;
+  left: auto;
+  transform: none;
+}
+
 .cb-rk-n {
   position: relative;
   height: 16px;
@@ -5344,6 +5356,13 @@ body.sl-booth .cb-present-bar {
   letter-spacing: 0;
 }
 
+/* A finding stated in words ("Not on page one") wraps instead of overflowing its card. */
+.he-n.is-text {
+  font-size: 26px;
+  line-height: 1.05;
+  white-space: normal;
+}
+
 .he-f {
   font-size: 14.5px;
   line-height: 1.35;
@@ -5448,6 +5467,12 @@ body.sl-booth .cb-present-bar {
   .he-n {
     font-size: 30px;
     margin-top: 0;
+  }
+}
+
+@media (width <= 520px) {
+  .he-n.is-text {
+    font-size: 22px;
   }
 }
 

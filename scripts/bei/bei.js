@@ -169,7 +169,12 @@ function lead(number, caption) {
 }
 
 function rankChart(number, caption, items, note, unit) {
-  const marks = items.map(({ fields: [name, , x], strong }) => `<span class="cb-rk-m${strong ? ' is-self' : ''}" style="--x:${pct(x)}"><em>${esc(name)}</em><i></i></span>`).join('');
+  const edge = (x) => {
+    const at = Number.parseFloat(x) || 0;
+    if (at >= 85) return ' is-end';
+    return at <= 15 ? ' is-start' : '';
+  };
+  const marks = items.map(({ fields: [name, , x], strong }) => `<span class="cb-rk-m${strong ? ' is-self' : ''}${edge(x)}" style="--x:${pct(x)}"><em>${esc(name)}</em><i></i></span>`).join('');
   const ticks = Array.from({ length: 10 }, (_, i) => `<span style="--x:${((i / 9) * 100).toFixed(1)}%">${i + 1}</span>`).join('');
   const notePart = note ? `<p class="cb-chart-note">${note}</p>` : '';
   return `<figure class="cb-chart" data-unit="${esc(unit || 'position on Google page one')}">${lead(number, caption)}<div class="cb-rk"><div class="cb-rk-t">${marks}</div><div class="cb-rk-n">${ticks}</div></div>${notePart}</figure>`;
