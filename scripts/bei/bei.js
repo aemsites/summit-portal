@@ -263,8 +263,8 @@ function schedule() {
 /** A card (scores, an audience, next steps) joins the contents rail, Present mode, the drawer. */
 export function registerCard(block, { id, label, group = '', audience = null, panel = null }) {
   // Blocks load in any order and the layout moves the cards it has, so keep the authored order,
-  // read before the first layout.
-  state.order ??= [...document.querySelectorAll('main .block')];
+  // read before the first layout (ak.js puts each block in its section's .block-content).
+  state.order ??= [...document.querySelectorAll('main .block-content > div[class], main .block')];
   block.id = id;
   block.dataset.label = label;
   block.dataset.group = group;
