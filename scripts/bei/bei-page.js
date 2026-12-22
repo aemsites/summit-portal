@@ -361,7 +361,7 @@ function wireBooth() {
 
 /* ---------- page-one labels ---------- */
 
-const RANK_GAP = 6; // px between two labels in a row
+const RANK_GAP = 8; // px between two labels in a row, as in the report PDF
 const RANK_MARGIN = 12; // px a label may reach past either end of the track, inside the card
 
 /**
