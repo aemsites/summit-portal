@@ -20,7 +20,7 @@ function ring(scores) {
       : '';
     return `<circle class="trk" cx="90" cy="90" r="${r}" stroke="${stroke}"/>${arc}`;
   }).join('');
-  const label = scores.map(({ audience, text: t }) => `${AUDIENCES[audience].label.toLowerCase()} ${t}`).join(', ');
+  const label = scores.map(({ audience, text: t }) => `${AUDIENCES[audience].label} ${t}`).join(', ');
   const legend = scores.map(({ audience, text: t }) => `<li class="${AUDIENCES[audience].css}"><i></i>${AUDIENCES[audience].label}<b>${esc(t)}</b></li>`).join('');
   const icon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11 12.5 32h23Z" fill="none" stroke="#d4d4d8" stroke-width="1.5" stroke-linejoin="round"/><circle cx="24" cy="11" r="5.5" fill="var(--aud-humans)"/><circle cx="12.5" cy="32" r="5.5" fill="var(--aud-engines)"/><circle cx="35.5" cy="32" r="5.5" fill="var(--aud-agents)"/></svg>';
   return `<div class="sl-score" aria-label="Scores out of 100: ${esc(label)}"><div class="sl-ring"><svg viewBox="0 0 180 180" aria-hidden="true"><g transform="rotate(-90 90 90)">${circles}</g></svg><div class="sl-ring-c dl-ring-ico">${icon}</div></div><ul class="sl-score-leg"><li style="display:block"><span class="sl-score-k">Scores out of 100</span></li>${legend}</ul></div>`;

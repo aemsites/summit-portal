@@ -25,7 +25,7 @@ const VERDICT = (label) => (label.startsWith('Passes') ? 'vd-pass' : 'vd-fail');
 
 function question(audience, html) {
   if (!html) return '';
-  const lead = { humans: 'Humans ask', engines: 'Answering engines ask', agents: 'Personal agents ask' }[audience];
+  const lead = { humans: 'People ask', engines: 'People ask AI assistants', agents: 'People ask personal agents' }[audience];
   const body = html.replace(/<em>(.*?)<\/em>/g, `<span class="aud-${audience}">$1</span>`);
   return `<h3 class="bx-ask" title="An example question"><span class="aud-${audience}">${lead}</span> “${body}”</h3>`;
 }

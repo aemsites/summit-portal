@@ -13,10 +13,12 @@
  */
 import { getConfig, loadStyle } from '../ak.js';
 
+// Audience names decided on 22 Dec 2026 (People, AI assistants, Personal agents), replacing
+// Andrei's "Humans" and "Answering engines". The ids name the authored blocks and stay as they are.
 export const AUDIENCES = {
-  humans: { label: 'Humans', short: 'Humans', css: 'sl-humans', color: 'var(--aud-humans)', id: 'humans' },
-  engines: { label: 'Answering engines', short: 'AI answers', css: 'sl-engines', color: 'var(--aud-engines)', id: 'engines' },
-  agents: { label: 'Personal agents', short: 'Agents', css: 'sl-agents', color: 'var(--aud-agents)', id: 'agents' },
+  humans: { label: 'People', short: 'People', css: 'sl-humans', color: 'var(--aud-humans)', id: 'humans' },
+  engines: { label: 'AI assistants', short: 'AI assistants', css: 'sl-engines', color: 'var(--aud-engines)', id: 'engines' },
+  agents: { label: 'Personal agents', short: 'Personal agents', css: 'sl-agents', color: 'var(--aud-agents)', id: 'agents' },
   speed: { label: 'Page speed', short: 'Page speed', css: 'lt-found', color: '#a1a1aa', id: 'performance' },
 };
 
