@@ -3396,6 +3396,15 @@ details[open] > summary .lt-chev {
   transform: none;
 }
 
+/* A label that would touch its neighbour moves up a row (scripts/bei/bei-page.js placeRankLabels). */
+.cb-rk.has-up {
+  padding-top: 44px;
+}
+
+.cb-rk-m.is-up em {
+  bottom: 36px;
+}
+
 .cb-rk-n {
   position: relative;
   height: 16px;

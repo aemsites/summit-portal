@@ -359,6 +359,66 @@ function wireBooth() {
   sync();
 }
 
+/* ---------- page-one labels ---------- */
+
+const RANK_GAP = 6; // px between two labels in a row
+const RANK_MARGIN = 12; // px a label may reach past either end of the track, inside the card
+
+/**
+ * Keeps the labels on a page-one track apart: each sits centred over its marker, or starts or ends
+ * at it (CSS .is-start / .is-end), and moves up a row (.is-up) when none of these fits (TD at #6
+ * and Scotiabank at #7, 22 Dec 2026). Reads the track's width and each label's own width, not the
+ * markers' current positions, which animate in.
+ */
+export function placeRankLabels(track) {
+  const width = track.clientWidth;
+  if (!width) return;
+  const ends = [-Infinity, -Infinity];
+  let up = false;
+  const at = (mark) => (Number.parseFloat(mark.style.getPropertyValue('--x')) / 100) * width || 0;
+  [...track.querySelectorAll('.cb-rk-m')]
+    .map((mark) => ({ mark, x: at(mark) }))
+    .sort((a, b) => a.x - b.x)
+    .forEach(({ mark, x }) => {
+      const label = mark.querySelector('em');
+      const size = label?.offsetWidth || 0;
+      // A start or end label reaches 4 px past the marker's edge (CSS .is-start / .is-end).
+      const reach = mark.offsetWidth / 2 + 4;
+      const spans = [['', x - size / 2, x + size / 2], ['is-start', x - reach, x - reach + size],
+        ['is-end', x + reach - size, x + reach]];
+      const fits = (row, [, left, right]) => left >= ends[row] + RANK_GAP
+        && left >= -RANK_MARGIN && right <= width + RANK_MARGIN;
+      let placed = null;
+      [0, 1].some((row) => {
+        const fit = spans.find((span) => fits(row, span));
+        if (fit) placed = [row, ...fit];
+        return Boolean(fit);
+      });
+      const [row, cls, , right] = placed || [1, ...spans[0]];
+      mark.classList.remove('is-start', 'is-end', 'is-up');
+      if (cls) mark.classList.add(cls);
+      mark.classList.toggle('is-up', row === 1);
+      up ||= row === 1;
+      ends[row] = right;
+    });
+  track.closest('.cb-rk')?.classList.toggle('has-up', up);
+}
+
+/** Places every track's labels now and again whenever a track or a label changes size. */
+function fitRankLabels(main) {
+  const tracks = [...main.querySelectorAll('.cb-rk-t')];
+  const observer = new ResizeObserver((entries) => {
+    new Set(entries.map((entry) => entry.target.closest('.cb-rk-t'))).forEach((track) => {
+      if (track) placeRankLabels(track);
+    });
+  });
+  tracks.forEach((track) => {
+    observer.observe(track);
+    track.querySelectorAll('em').forEach((label) => observer.observe(label));
+  });
+  return observer;
+}
+
 function balanceGoalTitles() {
   document.querySelectorAll('.ha-cols').forEach((row) => {
     const titles = [...row.querySelectorAll('.ha-t')];
@@ -500,5 +560,6 @@ function refresh(main) {
   wireTips(main);
   wireCover(main);
   wireLightbox(main);
+  observers.push(fitRankLabels(main));
   balanceGoalTitles();
 }
