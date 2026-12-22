@@ -1,4 +1,4 @@
-# Amplify your brand visibility — staff companion
+# Amplify your brand experiences — staff companion
 
 Adapted from Jason's Chrome side-panel plugin. This is a **staff-only guide**, not a customer-facing page or an event-display control. Version **1.1.1** contains the complete 20-section guide, 13 screenshots, a searchable index, copyable talk tracks and reusable setup/readiness checkboxes.
 
@@ -7,6 +7,10 @@ The current content comes from **Amplify your brand visibility activation guide 
 ## November 26 update (content version `2026-11-26-v5-requests`)
 
 Removed the shared staff credentials and fixed booth URLs. Section 1 now sends staff to the event's [Digital Insights Hub campaign](https://digital-insights.corp.adobe.com/insights-campaigns) for its booth link and staff sign-in, because the campaign's booth link attributes all booth activity to that event. The guide also covers **Browse Industry Reports**, report dates on the picker, the embedded **Request your Digital Opportunity Report** form and its confirmation (new screenshots 14 and 15, refreshed 02 and 03). The published `/adobe/booth-guide` KV content and this redacted copy were updated together; screenshots were re-uploaded under the new content version, with the pointer published last.
+
+## December 21 update (content version `2026-12-21-v6-report-name`)
+
+The report is now the **Brand Experiences Intelligence Report** and the activation is **Amplify your brand experiences**. Digital Insights Hub and Adobe Brand Visibility keep their names. Only the guide text changed: the screenshots still show the previous wording and will be retaken once the new report design is released. File names and identifiers are unchanged.
 
 ## Platform page (review approved; PR and rollout pending)
 
