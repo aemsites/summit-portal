@@ -113,8 +113,11 @@ export function layout(state) {
   const hero = main.querySelector('.bei-hero');
   hero?.closest('.section')?.classList.add(...COVER_CLASSES);
 
-  const cards = state.cards.filter((card) => card.isConnected)
-    .sort((a, b) => (a.compareDocumentPosition(b) === Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  const rank = (card) => {
+    const index = state.order?.indexOf(card) ?? -1;
+    return index < 0 ? Number.MAX_SAFE_INTEGER : index;
+  };
+  const cards = state.cards.filter((card) => card.isConnected).sort((a, b) => rank(a) - rank(b));
   const section = cards[0]?.closest('.section');
   if (section) {
     section.classList.add(...REPORT_CLASSES);

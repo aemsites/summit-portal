@@ -250,7 +250,7 @@ export function chartFigure(row, unit = '') {
 
 /* ---------- registration: the controller lays the page out once its blocks are in ---------- */
 
-const state = { cards: [], panels: new Map(), teaser: null, timer: 0 };
+const state = { cards: [], panels: new Map(), teaser: null, timer: 0, order: null };
 
 function schedule() {
   window.clearTimeout(state.timer);
@@ -262,6 +262,9 @@ function schedule() {
 
 /** A card (scores, an audience, next steps) joins the contents rail, Present mode, the drawer. */
 export function registerCard(block, { id, label, group = '', audience = null, panel = null }) {
+  // Blocks load in any order and the layout moves the cards it has, so keep the authored order,
+  // read before the first layout.
+  state.order ??= [...document.querySelectorAll('main .block')];
   block.id = id;
   block.dataset.label = label;
   block.dataset.group = group;
