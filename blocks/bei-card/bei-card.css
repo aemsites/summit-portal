@@ -1,0 +1,6 @@
+/* The page styles live in /styles/bei-report.css (Andrei's stylesheet, loaded by every bei-* block). */
+
+/* Keep the authored table out of sight until the block has drawn it. */
+.bei-card:not(.cb-card) {
+  visibility: hidden;
+}
