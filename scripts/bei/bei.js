@@ -34,8 +34,6 @@ export const ICONS = {
   play: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5Z" fill="currentColor"/></svg>',
 };
 
-const STAGES = [['Found', 'Measured'], ['Preferred', 'Not measured yet'], ['Chosen', 'Not measured yet']];
-
 export function loadReportStyles() {
   return loadStyle(`${getConfig().codeBase}/styles/bei-report.css`);
 }
@@ -138,19 +136,6 @@ export function copyButton(id) {
 
 export function kickerRow(section, id) {
   return `<p class="cb-k"><span class="cb-k-sec">${section}</span><span class="dl-k-r">${copyButton(id)}<span class="cb-count"></span></span></p>`;
-}
-
-export function stagePills(measured) {
-  return `<span class="cb-stage"><span class="pu-stage" title="Preferred and chosen: not measured yet"><span class="${measured ? 'is-on' : ''}">Found</span><span>Preferred</span><span>Chosen</span></span></span>`;
-}
-
-export function stageList(measured) {
-  const items = STAGES.map(([name, note], index) => {
-    const on = index === 0 && measured;
-    const label = index === 0 && !measured ? 'Not measured in this report' : note;
-    return `<li class="${on ? 'is-on' : ''}"><b>${name}</b><span>${label}</span></li>`;
-  }).join('');
-  return `<ol class="sl-stages" aria-label="Found, preferred, chosen">${items}</ol>`;
 }
 
 export function whyDo(why, doFirst, variant = 'card') {

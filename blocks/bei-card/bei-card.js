@@ -10,8 +10,7 @@
  */
 import {
   AUDIENCES, ICONS, all, bigNumber, cellHTML, cellText, chartFigure, esc, goalChips, kickerRow,
-  listItems, loadReportStyles, one, parseTags, readRows, registerCard, stageList, stagePills, text,
-  value, whyDo,
+  listItems, loadReportStyles, one, parseTags, readRows, registerCard, text, value, whyDo,
 } from '../../scripts/bei/bei.js';
 
 const UNITS = {
@@ -123,7 +122,7 @@ function drawerPanel(audience, data) {
   panel.className = `lt-drawer-body ${aud.css}`;
   panel.dataset.panel = aud.id;
   panel.hidden = true;
-  panel.innerHTML = `<p class="lt-slide-k"><span class="sl-aud"><i></i>${aud.label}</span>${score}${verdict}</p><h2 class="lt-slide-h">${data.headline}</h2>${stat}${data.question}<p class="lt-slide-take">${data.take}</p>${stageList(data.measured)}${whyDo(data.why, data.doFirst, 'drawer')}<details class="lt-evidence"${audience === 'speed' ? ' open' : ''}><summary>${ICONS.chevron}<span class="sl-closed">Show the evidence</span><span class="sl-opened">Hide the evidence</span></summary>${evidence}</details><div class="lt-drawer-foot"></div>`;
+  panel.innerHTML = `<p class="lt-slide-k"><span class="sl-aud"><i></i>${aud.label}</span>${score}${verdict}</p><h2 class="lt-slide-h">${data.headline}</h2>${stat}${data.question}<p class="lt-slide-take">${data.take}</p>${whyDo(data.why, data.doFirst, 'drawer')}<details class="lt-evidence"${audience === 'speed' ? ' open' : ''}><summary>${ICONS.chevron}<span class="sl-closed">Show the evidence</span><span class="sl-opened">Hide the evidence</span></summary>${evidence}</details><div class="lt-drawer-foot"></div>`;
   return panel;
 }
 
@@ -182,7 +181,7 @@ export default async function decorate(block) {
   } else if (audience === 'speed' && measured) {
     chips = '<span class="cb-chip">Foundation for all three</span>';
   }
-  const right = audience === 'speed' ? '' : `${stagePills(measured)}${score ? `<span class="pu-score"><b>${esc(score)}</b>/100</span>` : ''}`;
+  const right = audience === 'speed' || !score ? '' : `<span class="pu-score"><b>${esc(score)}</b>/100</span>`;
   const number = numberRow
     ? `<div class="cb-num"><b>${bigNumber(cellText(numberRow.cells[0]))}</b><p>${cellHTML(numberRow.cells[1])}</p></div>` : '';
   const kicker = text(rows, 'kicker');

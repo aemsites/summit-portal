@@ -13,7 +13,6 @@
 
 /* ---------- from prototype-only.css ---------- */
 
-
 :root {
   color-scheme: light;
 
@@ -1742,9 +1741,7 @@ body.bx-locked {
   font-weight: 700;
 }
 
-
 /* ---------- from heroes.css ---------- */
-
 
 .hv {
   --pad: 64px;
@@ -2113,9 +2110,7 @@ body.bx-locked {
   }
 }
 
-
 /* ---------- from slack.css ---------- */
-
 
 :root {
   --sl-line: #e5e5e5;
@@ -2153,60 +2148,6 @@ body.bx-locked {
   font-size: 12px;
   line-height: 1.4;
   color: var(--sl-muted);
-}
-
-.sl-stages {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-}
-
-.sl-stages li {
-  margin: 0;
-  position: relative;
-  padding: 10px 10px 8px;
-  border-radius: 8px;
-  background: var(--sl-soft);
-  min-width: 0;
-}
-
-.sl-stages li::before {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  top: 0;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: repeating-linear-gradient(90deg, #d4d4d8 0 4px, transparent 4px 8px);
-}
-
-.sl-stages li.is-on::before {
-  background: var(--c);
-}
-
-.sl-stages b {
-  display: block;
-  font-size: 13px;
-  color: var(--bx-ink);
-}
-
-.sl-stages span {
-  display: block;
-  margin-top: 2px;
-  font-size: 11px;
-  color: var(--sl-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.sl-stages li.is-on span {
-  color: var(--c);
-  font-weight: 700;
 }
 
 .sl-ring {
@@ -2408,9 +2349,7 @@ body.sl-booth .bx-page {
   }
 }
 
-
 /* ---------- from light.css ---------- */
-
 
 .lt-found {
   --c: #18181b;
@@ -2726,10 +2665,6 @@ details[open] > summary .lt-chev {
   font-size: 20px;
 }
 
-.lt-drawer .sl-stages {
-  margin-top: 20px;
-}
-
 .lt-drawer .bx-panel-grid,
 .lt-drawer .bx-perf-grid {
   grid-template-columns: minmax(0, 1fr) !important;
@@ -2811,9 +2746,7 @@ details[open] > summary .lt-chev {
   }
 }
 
-
 /* ---------- from pure.css ---------- */
-
 
 .pu-score {
   font-size: 13px;
@@ -2824,41 +2757,6 @@ details[open] > summary .lt-chev {
 .pu-score b {
   font-size: 15px;
   color: var(--bx-ink);
-}
-
-.pu-stage {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 18px;
-  margin: 16px 0 0;
-  font-size: 13px;
-  color: var(--sl-muted);
-}
-
-.pu-stage span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 700;
-}
-
-.pu-stage span::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1.5px dashed #b8b8c0;
-  box-sizing: border-box;
-}
-
-.pu-stage span.is-on {
-  color: var(--c);
-}
-
-.pu-stage span.is-on::before {
-  border: 0;
-  background: var(--c);
 }
 
 .pu-lines {
@@ -3012,9 +2910,7 @@ details[open] > summary .lt-chev {
   }
 }
 
-
 /* ---------- from combo.css ---------- */
-
 
 .cg-hero .hv-dark.cg {
   display: block;
@@ -3202,11 +3098,6 @@ details[open] > summary .lt-chev {
 .cb-tag-r {
   flex: none;
   gap: 20px !important;
-}
-
-.cb-tag .pu-stage {
-  margin: 0;
-  font-size: 12px;
 }
 
 .cb-tag .pu-score b {
@@ -3929,9 +3820,7 @@ body.sl-booth .cb-present-bar {
   }
 }
 
-
 /* ---------- from delight.css ---------- */
-
 
 .sl-ring .dl-ring-ico svg {
   display: block;
