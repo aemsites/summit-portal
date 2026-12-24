@@ -5603,9 +5603,9 @@ body.sl-booth .cb-present-bar {
 html.booth-report-active body.bx #booth-return {
   left: 50%;
   right: auto;
-  bottom: 20px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   width: max-content;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100% - 24px);
   transform: translateX(-50%);
   justify-content: center;
   gap: 8px;
@@ -5625,8 +5625,8 @@ html.booth-report-active body.bx #booth-return :is(a, button) {
   border-radius: 999px;
   background: rgb(255 255 255 / 10%);
   color: #fff;
-  font: 700 16px/1 adobe-clean, Arial, sans-serif;
-  white-space: nowrap;
+  font: 700 16px/1.2 adobe-clean, Arial, sans-serif;
+  white-space: normal;
 }
 
 html.booth-report-active body.bx #booth-return :is(a, button)::before {
@@ -5661,15 +5661,30 @@ html.booth-report-active body.bx #booth-return :is(.booth-download-note, p) {
   color: #d4d4d8;
 }
 
-/* Booth: no copy links or Present button on a shared screen; bigger touch targets. */
+/* Keep shared-screen visitors in the report. */
+body.sl-booth > .report-feedback,
 body.sl-booth .dl-copy,
 body.sl-booth .cb-present-btn,
-body.sl-booth .cb-toc-hint {
+body.sl-booth .bx-page .pu-toc {
   display: none;
+}
+
+body.sl-booth .bx-page .pu-doc-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.sl-booth .he-s::after {
+  content: "↓" / "";
+  align-self: flex-end;
+  margin-top: auto;
+  color: var(--c);
+  font-size: 20px;
+  line-height: 1;
 }
 
 body.sl-booth .cb-ev-more,
 body.sl-booth .lt-btn,
+body.sl-booth .rm-ev,
 body.sl-booth .lt-evidence > summary {
   min-height: 48px;
 }
@@ -5677,5 +5692,96 @@ body.sl-booth .lt-evidence > summary {
 @media (width < 760px) {
   html.booth-report-active body.bx #booth-return :is(a, button) {
     padding: 0 18px;
+  }
+}
+
+html.booth-report-active body.bx #booth-return .booth-demo-notice {
+  flex: 0 1 auto;
+  gap: 2px;
+  min-width: 0;
+  padding-inline: 12px;
+}
+
+html.booth-report-active body.bx #booth-return .booth-download-note {
+  color: #d4d4d8;
+}
+
+/* The booth frame uses a 2160 px canvas. Size the report as a readable, scrollable page. */
+html.booth-report-active.booth-report-composition body.bx {
+  --bei-kiosk-zoom: max(1, calc(100vw / 960px));
+}
+
+html.booth-report-active.booth-report-composition body.bx :is(.bx-page, #booth-return) {
+  zoom: var(--bei-kiosk-zoom);
+}
+
+html.booth-report-active.booth-report-composition .bx-page {
+  padding-inline: 16px;
+}
+
+html.booth-report-active.booth-report-composition .bx-page > .cannes-stripe {
+  width: 100%;
+  margin-inline: 0;
+}
+
+html.booth-report-active.booth-report-composition .lt-drawer {
+  height: auto;
+  width: min(780px, 100%);
+}
+
+body.sl-booth .rm-ev {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 8px;
+}
+
+body.sl-booth .lt-drawer-x {
+  width: 48px;
+  min-height: 48px;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+}
+
+body.sl-booth .lt-drawer-scroll {
+  overscroll-behavior: contain;
+  padding-block-start: max(72px, calc(env(safe-area-inset-top) + 60px));
+}
+
+/* Use the space the report has after scaling, including inside the touchscreen frame. */
+.bx-page .pu-doc {
+  container-type: inline-size;
+}
+
+@container (width < 1160px) {
+  .bx-page .pu-toc {
+    position: static;
+    display: block;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .bx-page .pu-toc ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 8px;
+    border: 0;
+  }
+
+  .bx-page .pu-toc ol::before,
+  .bx-page .pu-toc .dl-toc-sep {
+    display: none;
+  }
+
+  .bx-page .pu-toc a {
+    min-height: 48px;
+    margin: 0;
+    align-items: center;
+    box-sizing: border-box;
+    background: rgb(255 255 255 / 65%);
+  }
+
+  .bx-page .pu-doc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }

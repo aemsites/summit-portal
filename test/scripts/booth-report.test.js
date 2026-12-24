@@ -442,9 +442,15 @@ describe('confirmed booth report portrait layout', () => {
     expect(activation.called).to.equal(false);
     expect(document.querySelector('#booth-return p').hidden).to.equal(false);
     expect(document.querySelector('#booth-return p').textContent).to.include('shared screen');
+    const section = main.querySelector('#analysis');
+    const scrollToSection = sandbox.stub(section, 'scrollIntoView');
     const fragment = new MouseEvent('click', { bubbles: true, cancelable: true });
     links[3].addEventListener('click', (event) => event.preventDefault());
     links[3].dispatchEvent(fragment);
+    expect(fragment.defaultPrevented).to.equal(true);
+    expect(section.tabIndex).to.equal(-1);
+    expect(scrollToSection.calledOnceWithExactly({ block: 'start' })).to.equal(true);
+    expect(window.location.hash).not.to.equal('#analysis');
     expect(activation.calledOnce).to.equal(true);
     [
       new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 }),

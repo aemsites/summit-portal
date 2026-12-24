@@ -157,6 +157,15 @@
     line-height: 1;
   }
 
+  .welcome-audiences {
+    position: relative;
+    max-width: 24ch;
+    margin: .65em 0 0;
+    font-size: clamp(18px, 2.45vw, 48px);
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+
   .hero-bottom p {
     max-width: 26ch;
     margin: 0;
@@ -511,6 +520,11 @@
       line-height: 1.12;
     }
 
+    .welcome-audiences {
+      width: calc(840 * var(--art-unit));
+      font-size: clamp(18px, calc(52 * var(--art-unit)), 52px);
+    }
+
     .hero-bottom p {
       width: calc(840 * var(--art-unit));
       max-width: none;
@@ -789,6 +803,7 @@
       }
 
       .welcome-intro h1,
+      .welcome-audiences,
       .hero-bottom p {
         width: calc(1308 * var(--art-unit));
       }
@@ -2380,6 +2395,34 @@
       border-radius: inherit;
       color-scheme: dark;
       pointer-events: none;
+    }
+
+    .preview-bei {
+      display: grid;
+      align-content: center;
+      gap: 2cqw;
+      box-sizing: border-box;
+      min-height: 100%;
+      padding: 5cqw;
+      background: #18181b;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-bei p {
+      margin: 0;
+      font-size: clamp(12px, 2.6cqw, 42px);
+      line-height: 1.25;
+    }
+
+    .preview-bei .preview-bei-label {
+      color: #ff9a8f;
+      font-weight: 700;
+    }
+
+    .preview-bei h3 {
+      margin: 0;
+      font: 900 clamp(16px, 5cqw, 74px)/1.08 var(--font-display);
+      text-wrap: balance;
     }
 
     .finish-preview .preview-surface .report-hero {

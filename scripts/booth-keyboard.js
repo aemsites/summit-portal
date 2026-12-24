@@ -101,10 +101,12 @@ export function mountBoothKeyboard(root = document, control = null) {
   function pointerDown(event) {
     const field = root.activeElement;
     const action = event.target.closest('button, input');
-    if (event.button === 0 && html.classList.contains('booth-keyboard-active')
+    if (event.button === 0 && event.pointerType !== 'touch'
+      && html.classList.contains('booth-keyboard-active')
       && field?.matches(editable) && field.form && action?.form === field.form
       && action.type === 'submit' && !action.disabled) {
-      // Keep the submit hitbox stable until its native click; blur can collapse scroll space.
+      // Keep the mouse hitbox stable until its native click. Canceling touch pointerdown
+      // can suppress the click in Safari.
       event.preventDefault();
     }
     if (dismissed && event.target === root.activeElement && event.target.matches(editable)) {

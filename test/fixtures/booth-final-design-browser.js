@@ -18,6 +18,15 @@ export default async function verifyBoothFinalDesign(page, root = 'http://localh
     return actual;
   };
   const ready = () => page.waitForFunction(() => !document.querySelector('#email-form button').disabled);
+  const checkEntryText = async () => {
+    const headline = await bounds('.welcome-intro h1');
+    const audiences = await bounds('.welcome-audiences');
+    const entry = await bounds('.welcome-entry .lead');
+    const label = await bounds('.email-form label');
+    check(headline.y + headline.height <= audiences.y
+      && audiences.y + audiences.height < entry.y, 'Audience copy overlaps the report form');
+    check(entry.y + entry.height < label.y, 'The report heading overlaps the registration label');
+  };
   await page.setViewportSize({ width: 2160, height: 2881 });
   await page.goto(`${root}/content/index?preview=entry`);
   await ready();
@@ -25,14 +34,15 @@ export default async function verifyBoothFinalDesign(page, root = 'http://localh
   await page.evaluate(() => window.scrollTo(0, 0));
   await match('.stage-header', { x: 0, y: 0, width: 2160, height: 277 });
   await match('.brand-icon', { x: 100, y: 64, width: 264.858, height: 64 });
-  await match('.welcome-intro h1', { x: 100, y: 501.5, width: 840, height: 376.3 });
-  check(await page.locator('#welcome-heading').textContent() === 'See where your brand appears in AI search.', 'Entry headline does not match the approved offer');
+  await match('.welcome-intro h1', { x: 100, y: 501.5, width: 840 });
+  await checkEntryText();
+  check(await page.locator('#welcome-heading').textContent() === 'How does your brand show up?', 'Entry headline does not match the approved offer');
   check(await page.locator('.hero-bottom').count() === 0, 'Entry repeats the headline as a subtitle');
-  await match('[data-panel="welcome"] .welcome-entry .lead', { x: 128, y: 1230, width: 1904, height: 224 });
-  await match('.email-form label', { x: 128, y: 1486, width: 1904, height: 80 });
-  await match('.email-form input', { x: 128, y: 1622, width: 1904, height: 144 });
-  await match('#search-privacy', { x: 128, y: 1784, width: 1904, height: 132 });
-  await match('.email-form .primary', { x: 128, y: 1996, height: 144 });
+  await match('[data-panel="welcome"] .welcome-entry .lead', { x: 128, y: 1230, width: 1904 });
+  await match('.email-form label', { x: 128, width: 1904, height: 80 });
+  await match('.email-form input', { x: 128, width: 1904, height: 144 });
+  await match('#search-privacy', { x: 128, width: 1904, height: 132 });
+  await match('.email-form .primary', { x: 128, height: 144 });
   await match('.stage-footer', { x: 0, y: 2652, width: 2160, height: 229 });
   const field = await page.locator('.email-form input').evaluate((element) => {
     const style = getComputedStyle(element);
@@ -57,24 +67,24 @@ export default async function verifyBoothFinalDesign(page, root = 'http://localh
     && staffStyle.border === 'rgb(41, 41, 41)', 'Industry shortcut is not the outlined Figma action');
   const staff = await bounds('.entry-alternatives button');
   const primaryAction = await bounds('.email-form .primary');
-  check(Math.abs(staff.y - 1996) < 1 && staff.height === 144
+  check(Math.abs(staff.y - primaryAction.y) < 1 && staff.height === 144
     && Math.abs(staff.x - (primaryAction.x + primaryAction.width + 64)) < 1, 'Browse Industry Reports is not 64px after the lookup action');
   const profiles = [
     {
       width: 2048,
       height: 2732,
-      headline: { x: 100, y: 501.5, width: 840, height: 376.3 },
-      lead: { x: 128, y: 1230, width: 1792, height: 224 },
-      input: { x: 128, y: 1622, width: 1792, height: 144 },
-      privacy: { x: 128, y: 1784, width: 1792, height: 132 },
-      action: { x: 128, y: 1996, height: 144 },
+      headline: { x: 100, y: 501.5, width: 840 },
+      lead: { x: 128, y: 1230, width: 1792 },
+      input: { x: 128, width: 1792, height: 144 },
+      privacy: { x: 128, width: 1792, height: 132 },
+      action: { x: 128, height: 144 },
       footer: 2503,
     },
     {
       width: 2732,
       height: 2048,
-      headline: { x: 100, y: 514, width: 1308, height: 250.9 },
-      lead: { x: 128, y: 1187.6, width: 2476, height: 84 },
+      headline: { x: 100, y: 514, width: 1308 },
+      lead: { x: 128, y: 1187.6, width: 2476 },
       input: { x: 128, y: 1400.6, width: 2312, height: 132.9 },
       privacy: { x: 128, y: 1556.1, width: 2312, height: 45 },
       action: { x: 128, y: 1661.1, height: 144 },
@@ -84,6 +94,7 @@ export default async function verifyBoothFinalDesign(page, root = 'http://localh
   for (const profile of profiles) {
     await page.setViewportSize({ width: profile.width, height: profile.height });
     await match('.stage-header', { height: 277 });
+    await checkEntryText();
     await match('.welcome-intro h1', profile.headline);
     await match('.welcome-entry .lead', profile.lead);
     await match('.email-form input', profile.input);

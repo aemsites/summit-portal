@@ -44,10 +44,10 @@ describe('bundled booth shell and exact report injection', () => {
     expect(html).toContain('Amplify your brand experiences');
     expect(html).toContain('<title>Brand Experiences Intelligence Report / booth</title>');
     expect(html).toContain('<div class="eyebrow">Brand Experiences Intelligence Report</div>');
-    const offer = '<p class="lead">Open your personalized Brand Experiences Intelligence Report.</p>';
+    const offer = '<p class="lead">Open your report.</p>';
     expect(html).toContain(offer);
     expect(html.replace(offer, '')).not.toMatch(/brand\s+visibility\s+report/i);
-    expect(html).toContain('<h1 id="welcome-heading">See where your brand appears in AI search.</h1>');
+    expect(html).toContain('<h1 id="welcome-heading">How does your brand show up?</h1>');
     expect(html).not.toContain('Turn your brand content into an AI search advantage.');
     expect(html).not.toContain('class="hero-bottom"');
     expect(html).not.toContain('send-demo');
