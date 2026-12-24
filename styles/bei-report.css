@@ -5665,7 +5665,6 @@ html.booth-report-active body.bx #booth-return :is(.booth-download-note, p) {
 body.sl-booth > .report-feedback,
 body.sl-booth .dl-copy,
 body.sl-booth .cb-present-btn,
-body.sl-booth .he-legend,
 body.sl-booth .bx-page .pu-toc {
   display: none;
 }
