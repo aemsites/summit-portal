@@ -19,11 +19,13 @@ export default async function verifyBeiTouchscreen(page, base) {
   });
   if (!coverFits) throw new Error('The report is too small or overflows the portrait touchscreen.');
 
-  await frame.locator('.pu-toc a[href="#agents"]').tap();
+  if (await frame.getByRole('navigation', { name: 'Report sections' }).isVisible()) {
+    throw new Error('The booth presents a separate report menu.');
+  }
+  await frame.locator('.bei-goals a[href="#agents"]').tap();
   await frame.locator('#agents [data-drawer]').first().tap();
   const drawer = frame.locator('dialog[open]');
   await drawer.getByRole('button', { name: 'Close', exact: true }).tap();
-  await frame.locator('.pu-toc a[href="#next-steps"]').tap();
   const bottomFits = await report.evaluate((main) => {
     window.scrollTo(0, document.documentElement.scrollHeight);
     const last = main.querySelector('#next-steps').getBoundingClientRect();
