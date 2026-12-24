@@ -5603,9 +5603,9 @@ body.sl-booth .cb-present-bar {
 html.booth-report-active body.bx #booth-return {
   left: 50%;
   right: auto;
-  bottom: 20px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   width: max-content;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100% - 24px);
   transform: translateX(-50%);
   justify-content: center;
   gap: 8px;
@@ -5625,8 +5625,8 @@ html.booth-report-active body.bx #booth-return :is(a, button) {
   border-radius: 999px;
   background: rgb(255 255 255 / 10%);
   color: #fff;
-  font: 700 16px/1 adobe-clean, Arial, sans-serif;
-  white-space: nowrap;
+  font: 700 16px/1.2 adobe-clean, Arial, sans-serif;
+  white-space: normal;
 }
 
 html.booth-report-active body.bx #booth-return :is(a, button)::before {
@@ -5677,5 +5677,74 @@ body.sl-booth .lt-evidence > summary {
 @media (width < 760px) {
   html.booth-report-active body.bx #booth-return :is(a, button) {
     padding: 0 18px;
+  }
+}
+
+html.booth-report-active body.bx #booth-return .booth-demo-notice {
+  flex: 0 1 auto;
+  gap: 2px;
+  min-width: 0;
+  padding-inline: 12px;
+}
+
+html.booth-report-active body.bx #booth-return .booth-download-note {
+  color: #d4d4d8;
+}
+
+body.sl-booth .pu-toc {
+  max-height: calc(100dvh - 120px - var(--booth-return-height, 0px));
+  overflow-y: auto;
+}
+
+body.sl-booth .pu-toc a,
+body.sl-booth .lt-drawer-x {
+  min-height: 48px;
+}
+
+body.sl-booth .pu-toc a {
+  align-items: center;
+  box-sizing: border-box;
+}
+
+body.sl-booth .lt-drawer-x {
+  width: 48px;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+}
+
+body.sl-booth .lt-drawer-scroll {
+  overscroll-behavior: contain;
+  padding-block-start: max(72px, calc(env(safe-area-inset-top) + 60px));
+}
+
+@media (width < 1200px) {
+  .bx-page .pu-toc {
+    display: block;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .bx-page .pu-toc ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 8px;
+    border: 0;
+  }
+
+  .bx-page .pu-toc ol::before,
+  .bx-page .pu-toc .dl-toc-sep {
+    display: none;
+  }
+
+  .bx-page .pu-toc a {
+    min-height: 48px;
+    margin: 0;
+    align-items: center;
+    box-sizing: border-box;
+    background: rgb(255 255 255 / 65%);
+  }
+
+  .bx-page .pu-doc-grid {
+    gap: 16px;
   }
 }

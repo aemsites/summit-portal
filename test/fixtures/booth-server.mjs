@@ -10,6 +10,8 @@ import { BOOTH_INACTIVITY_MS } from '../../scripts/booth-session.js';
 const root = resolve(import.meta.dirname, '../..');
 const simulator = process.argv.includes('--simulator');
 const preview = simulator || process.argv.includes('--preview');
+// Opt in to locally rendered DA pages while keeping legacy regression fixtures as the default.
+const beiRoot = preview && process.env.BEI_PREVIEW_CONTENT;
 const portIndex = process.argv.indexOf('--port');
 const explicitPort = portIndex !== -1 || process.env.PORT !== undefined;
 const portValue = portIndex !== -1 ? process.argv[portIndex + 1] : process.env.PORT;
@@ -75,6 +77,15 @@ async function markedDocument(html, context) {
     .replace('</body>', `</div>${recovery}</body>`);
 }
 
+async function beiDocument(slug) {
+  const [html, head] = await Promise.all([
+    readFile(resolve(beiRoot, slug, 'index.html'), 'utf8'),
+    readFile(resolve(root, 'head.html'), 'utf8'),
+  ]);
+  return html.replace('<head>', `<head>${head}`)
+    .replace('</body>', '<script type="module" src="/scripts/booth-report.js"></script></body>');
+}
+
 function simulatorDocument(html, url) {
   if (url.searchParams.getAll('touchscreen').length === 1 && url.searchParams.get('touchscreen') === 'frame') {
     return html.replace('<head>', '<head><script src="/scripts/booth-touchscreen-device.js"></script>');
@@ -107,7 +118,7 @@ const server = createServer(async (request, response) => {
   if (preview && path.startsWith('/auth/booth/')) {
     const context = fixtureContext(request, response);
     const action = path.split('/').pop();
-    const known = ['status', 'icon', 'demos', 'demo-picker', 'demo', 'lookup', 'picker', 'select', 'view', 'send', 'reset', 'exit', 'activity', 'request'];
+    const known = ['status', 'icon', 'demos', 'demo-picker', 'demo', 'lookup', 'picker', 'select', 'view', 'send', 'reset', 'exit', 'activity', 'scroll', 'request'];
     if (!known.includes(action) || request.method !== (['status', 'icon', 'demos'].includes(action) ? 'GET' : 'POST')) {
       response.writeHead(405, { 'Content-Type': 'application/json' });
       response.end('{"error":"Unsupported local fixture action."}');
@@ -286,6 +297,22 @@ const server = createServer(async (request, response) => {
     response.end('{"error":"Test server has no live booth APIs. Tests must explicitly intercept requests."}');
     return;
   }
+  const asset = beiRoot && path.match(/^(.*\/)(screenshot-desktop\.png|executive-teaser\.png)$/);
+  if (asset) {
+    const [, folder, filename] = asset;
+    const slug = folder === reportPath ? 'walmart' : BOOTH_DEMOS.find((item) => item.path === folder)?.id;
+    if (slug) {
+      try {
+        const bytes = await readFile(resolve(beiRoot, slug, filename));
+        response.writeHead(200, { 'Content-Type': 'image/png' });
+        response.end(bytes);
+      } catch {
+        response.writeHead(404);
+        response.end();
+      }
+      return;
+    }
+  }
   if (preview && path.startsWith('/example-report/')) {
     const demo = BOOTH_DEMOS.find((item) => item.path === path);
     if (!demo) {
@@ -293,12 +320,12 @@ const server = createServer(async (request, response) => {
       response.end('Unknown local demo fixture.');
       return;
     }
-    const html = await readFile(resolve(root, 'test/fixtures/booth-preview-report.html'), 'utf8');
+    const report = beiRoot ? await beiDocument(demo.id)
+      : (await readFile(resolve(root, 'test/fixtures/booth-preview-report.html'), 'utf8'))
+        .replace('Example prepared report — test fixture', `${demo.company} — local demo fixture`);
+    const context = boothDocument ? fixtureContext(request, response) : null;
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    const context = fixtureContext(request, response);
-    const report = html.replace('Example prepared report — test fixture', `${demo.company} — local demo fixture`);
-    response.end(boothDocument
-      ? simulatorDocument(await markedDocument(report, context), url) : report);
+    response.end(context ? simulatorDocument(await markedDocument(report, context), url) : report);
     return;
   }
   if (preview && path === '/request-report' && boothDocument) {
@@ -317,7 +344,8 @@ const server = createServer(async (request, response) => {
       }
     }
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    const html = await readFile(resolve(root, 'test/fixtures/booth-preview-report.html'), 'utf8');
+    const html = beiRoot && path === reportPath ? await beiDocument('walmart')
+      : await readFile(resolve(root, 'test/fixtures/booth-preview-report.html'), 'utf8');
     const context = preview && boothDocument ? fixtureContext(request, response) : null;
     response.end(context ? simulatorDocument(await markedDocument(html, context), url) : html);
     return;

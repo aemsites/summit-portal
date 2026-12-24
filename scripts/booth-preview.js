@@ -108,6 +108,59 @@ export function mountPreviewCarousel(montage) {
   select(center);
 }
 
+function previewMontage(cards, doc) {
+  const montage = doc.createElement('div');
+  montage.className = 'preview-montage';
+  montage.tabIndex = 0;
+  montage.setAttribute('role', 'group');
+  montage.setAttribute('aria-roledescription', 'carousel');
+  montage.setAttribute('aria-label', 'Three sections of your selected report');
+  const announcement = doc.createElement('p');
+  announcement.className = 'preview-announcement';
+  announcement.setAttribute('role', 'status');
+  announcement.setAttribute('aria-live', 'polite');
+  montage.append(...cards, announcement);
+  mountPreviewCarousel(montage);
+  return [montage];
+}
+
+const BEI_AUDIENCES = [
+  ['humans', 'People'],
+  ['engines', 'AI assistants'],
+  ['agents', 'Personal agents'],
+];
+
+function authoredFields(block) {
+  return new Map([...block.children].map((row) => {
+    const [label, value] = row.children;
+    return [label?.textContent.trim(), value?.textContent.trim()];
+  }));
+}
+
+/** The closing screen uses the report's own audience headlines without active content. */
+function beiPreview(hero, source, doc) {
+  const company = authoredFields(hero).get('company');
+  const sections = new Map([...source.querySelectorAll('main .bei-card')].map((block) => {
+    const fields = authoredFields(block);
+    return [fields.get('audience'), fields];
+  }));
+  const cards = BEI_AUDIENCES.map(([key, audience]) => {
+    const fields = sections.get(audience);
+    const card = doc.createElement('div');
+    card.className = 'preview-bei';
+    const label = doc.createElement('p');
+    label.className = 'preview-bei-label';
+    label.textContent = company ? `${company} · ${audience}` : audience;
+    const headline = doc.createElement('h3');
+    headline.textContent = fields?.get('headline') || `${audience} findings unavailable`;
+    const finding = doc.createElement('p');
+    finding.textContent = fields?.get('take') || '';
+    card.append(label, headline, finding);
+    return previewCard(audience, key, [card], doc);
+  });
+  return previewMontage(cards, doc);
+}
+
 function loadRenderers() {
   return Promise.all([
     import('../blocks/report-hero/report-hero.js?v=booth-preview-6'),
@@ -120,6 +173,8 @@ function loadRenderers() {
 export async function renderBoothPreview(html, path, doc = document) {
   const base = new URL(path, window.location.origin);
   const source = new DOMParser().parseFromString(html, 'text/html');
+  const beiHero = source.querySelector('main .bei-hero');
+  if (beiHero) return beiPreview(beiHero, source, doc);
   const authoredHero = source.querySelector('main .report-hero.insight');
   if (!authoredHero?.querySelector(':scope > div > div :is(h1, h2)')) {
     throw new Error('This report does not contain a supported preview hero.');
@@ -193,24 +248,11 @@ export async function renderBoothPreview(html, path, doc = document) {
     });
   });
 
-  const montage = doc.createElement('div');
-  montage.className = 'preview-montage';
-  montage.tabIndex = 0;
-  montage.setAttribute('role', 'group');
-  montage.setAttribute('aria-roledescription', 'carousel');
-  montage.setAttribute('aria-label', 'Three sections of your selected report');
-  const announcement = doc.createElement('p');
-  announcement.className = 'preview-announcement';
-  announcement.setAttribute('role', 'status');
-  announcement.setAttribute('aria-live', 'polite');
-  montage.append(
+  return previewMontage([
     previewCard('LLM visibility', 'visibility', [visibility], doc),
     previewCard('Report overview and summary metrics', 'overview', [hero, stats], doc),
     previewCard('Your briefing', 'briefing', [briefing], doc),
-    announcement,
-  );
-  mountPreviewCarousel(montage);
-  return [montage];
+  ], doc);
 }
 
 export function createBoothPreview(target, retry) {

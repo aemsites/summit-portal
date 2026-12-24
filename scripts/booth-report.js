@@ -656,10 +656,21 @@ export default async function mountBoothReturn() {
     if (!link || control.contains(link)) return;
     if (link.closest('#booth-recovery')
       && link.getAttribute('href') === withBoothPresentation('/booth?recover=1', presentation)) return;
-    if (link.getAttribute('href').trim().startsWith('#')
+    const href = link.getAttribute('href').trim();
+    if (href.startsWith('#')
       && !link.hasAttribute('download') && (!link.target || link.target === '_self')
       && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey
-      && event.type !== 'auxclick') return;
+      && event.type !== 'auxclick') {
+      // Keep navigation within the report without adding a history entry that clears the booth.
+      event.preventDefault();
+      const section = document.getElementById(href.slice(1));
+      if (section) {
+        if (!section.hasAttribute('tabindex')) section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+        section.scrollIntoView({ block: 'start' });
+      }
+      return;
+    }
     event.preventDefault();
     event.stopImmediatePropagation();
     const status = control.querySelector('p');

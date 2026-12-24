@@ -69,6 +69,21 @@ describe('selected report preview', () => {
     expect(window.unwantedReportScript).to.equal(undefined);
   });
 
+  it('uses the new report’s three audience findings on the closing screen', async () => {
+    const bei = `<main><div class="bei-hero"><div><div>company</div><div>Acme</div></div></div>
+      ${['People', 'AI assistants', 'Personal agents'].map((name) => `<div class="bei-card">
+        <div><div>audience</div><div>${name}</div></div>
+        <div><div>headline</div><div><a href="/report.pdf">${name} headline</a></div></div>
+        <div><div>take</div><div>The authored takeaway.</div></div>
+      </div>`).join('')}</main>`;
+    target.append(...await renderBoothPreview(bei, path));
+    expect([...target.querySelectorAll('.preview-card')].map((card) => card.dataset.section))
+      .to.deep.equal(['humans', 'engines', 'agents']);
+    expect(target.querySelector('[data-position="center"] h3').textContent).to.equal('AI assistants headline');
+    expect(target.querySelector('.preview-bei-label').textContent).to.equal('Acme · People');
+    expect(target.querySelector('a, script, iframe')).to.equal(null);
+  });
+
   it('paints competitor and platform bars at their data widths without scroll activation', async () => {
     const observer = sandbox.stub(window, 'IntersectionObserver');
     target.style.width = '1000px';

@@ -79,6 +79,9 @@ describe('scoped booth keyboard handling', () => {
     button.dispatchEvent(down);
     expect(down.defaultPrevented).to.equal(true);
     expect(submit.called).to.equal(false);
+    const touch = new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, pointerType: 'touch' });
+    button.dispatchEvent(touch);
+    expect(touch.defaultPrevented).to.equal(false);
     button.type = 'button';
     const other = new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0 });
     button.dispatchEvent(other);
