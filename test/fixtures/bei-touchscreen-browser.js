@@ -22,6 +22,9 @@ export default async function verifyBeiTouchscreen(page, base) {
   if (await frame.getByRole('navigation', { name: 'Report sections' }).isVisible()) {
     throw new Error('The booth presents a separate report menu.');
   }
+  if (await frame.locator('.bei-goals .he-legend').isVisible()) {
+    throw new Error('The booth shows the desktop goal legend.');
+  }
   await frame.locator('.bei-goals a[href="#agents"]').tap();
   await frame.locator('#agents [data-drawer]').first().tap();
   const drawer = frame.locator('dialog[open]');
