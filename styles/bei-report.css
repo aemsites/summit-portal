@@ -5661,7 +5661,8 @@ html.booth-report-active body.bx #booth-return :is(.booth-download-note, p) {
   color: #d4d4d8;
 }
 
-/* Booth: no copy links or Present button on a shared screen; bigger touch targets. */
+/* Keep shared-screen visitors in the report. */
+body.sl-booth > .report-feedback,
 body.sl-booth .dl-copy,
 body.sl-booth .cb-present-btn,
 body.sl-booth .cb-toc-hint {
@@ -5670,6 +5671,7 @@ body.sl-booth .cb-toc-hint {
 
 body.sl-booth .cb-ev-more,
 body.sl-booth .lt-btn,
+body.sl-booth .rm-ev,
 body.sl-booth .lt-evidence > summary {
   min-height: 48px;
 }
@@ -5691,6 +5693,29 @@ html.booth-report-active body.bx #booth-return .booth-download-note {
   color: #d4d4d8;
 }
 
+/* The booth frame uses a 2160 px canvas. Size the report as a readable, scrollable page. */
+html.booth-report-active.booth-report-composition body.bx {
+  --bei-kiosk-zoom: max(1, calc(100vw / 960px));
+}
+
+html.booth-report-active.booth-report-composition body.bx :is(.bx-page, #booth-return) {
+  zoom: var(--bei-kiosk-zoom);
+}
+
+html.booth-report-active.booth-report-composition .bx-page {
+  padding-inline: 16px;
+}
+
+html.booth-report-active.booth-report-composition .bx-page > .cannes-stripe {
+  width: 100%;
+  margin-inline: 0;
+}
+
+html.booth-report-active.booth-report-composition .lt-drawer {
+  height: auto;
+  width: min(780px, 100%);
+}
+
 body.sl-booth .pu-toc {
   max-height: calc(100dvh - 120px - var(--booth-return-height, 0px));
   overflow-y: auto;
@@ -5699,6 +5724,12 @@ body.sl-booth .pu-toc {
 body.sl-booth .pu-toc a,
 body.sl-booth .lt-drawer-x {
   min-height: 48px;
+}
+
+body.sl-booth .rm-ev {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 8px;
 }
 
 body.sl-booth .pu-toc a {
@@ -5717,8 +5748,14 @@ body.sl-booth .lt-drawer-scroll {
   padding-block-start: max(72px, calc(env(safe-area-inset-top) + 60px));
 }
 
-@media (width < 1200px) {
+/* Use the space the report has after scaling, including inside the touchscreen frame. */
+.bx-page .pu-doc {
+  container-type: inline-size;
+}
+
+@container (width < 1160px) {
   .bx-page .pu-toc {
+    position: static;
     display: block;
     max-height: none;
     overflow: visible;
@@ -5745,6 +5782,7 @@ body.sl-booth .lt-drawer-scroll {
   }
 
   .bx-page .pu-doc-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 }
